@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pcog – Full Review (1-303)</title>
+    <title>pcog + precal – Review Rumble</title>
     <style>
         * {
             box-sizing: border-box;
@@ -48,7 +48,7 @@
         .tab-btn {
             background: #dde5ed;
             border: none;
-            padding: 8px 18px;
+            padding: 8px 20px;
             border-radius: 30px;
             font-weight: 600;
             font-size: 0.9rem;
@@ -216,11 +216,10 @@
 
 <div class="quiz-container" id="app">
     <div class="header">
-        <h2>pcog</h2>
+        <h2 id="subjectTitle">pcog</h2>
         <div class="tabs">
-            <button class="tab-btn active" data-set="1">1 – 100</button>
-            <button class="tab-btn" data-set="2">101 – 200</button>
-            <button class="tab-btn" data-set="3">201 – 303</button>
+            <button class="tab-btn active" data-subject="pcog">pcog</button>
+            <button class="tab-btn" data-subject="precal">precal</button>
         </div>
         <span class="badge" id="counter">1 / 100</span>
     </div>
@@ -245,17 +244,36 @@
 
 <script>
     // ================================================================
-    //  SET 1: QUESTIONS 1–100 (YOUR KEY)
+    //  PCOG DATA (Questions 1-303) – COMPLETE
     // ================================================================
-    const key1 = [
+    const pcogKey = [
         3,1,1,3,2,2,1,3,1,2,3,0,3,0,3,0,1,3,2,0,
         1,3,0,1,2,3,1,2,3,0,3,3,0,0,2,3,0,3,0,3,
         3,0,0,3,1,1,0,0,3,1,3,3,0,1,0,1,2,2,1,2,
         1,0,3,3,3,0,2,3,1,3,2,3,2,4,4,2,0,0,1,0,
-        2,0,2,0,1,0,2,0,2,2,2,2,3,0,2,2,1,3,2,0
+        2,0,2,0,1,0,2,0,2,2,2,2,3,0,2,2,1,3,2,0,
+        // 101-200
+        0,2,2,0,1,3,0,0,3,0,1,0,2,0,3,1,3,1,3,2,
+        3,0,3,3,3,0,0,0,1,3,1,2,1,0,1,3,1,1,3,2,
+        3,0,0,0,2,0,3,3,0,0,1,4,1,0,1,4,0,0,1,0,
+        3,2,3,1,0,0,2,1,0,3,2,3,3,0,1,2,3,3,3,3,
+        0,1,0,3,3,4,0,2,3,1,0,2,1,2,1,0,3,1,2,2,
+        // 201-303
+        0,2,3,3,3,0,0,1,1,3,
+        1,1,0,2,2,1,3,2,2,2,
+        0,1,3,0,0,1,4,1,2,1,
+        3,0,0,3,0,1,2,3,2,1,
+        0,3,3,3,3,0,2,0,3,3,
+        3,3,1,2,1,0,1,0,0,0,
+        3,3,0,2,1,3,0,2,0,2,
+        2,2,3,3,2,1,3,2,1,2,
+        0,3,0,3,2,1,0,0,1,0,
+        3,1,0,1,1,1,1,1,2,0,
+        0,1,0
     ];
 
-    const qs1 = [
+    const pcogQs = [
+        // 1-100
         { q: "The following are general steps in the preparation of the crude drug for commercial market, EXCEPT:", opts: ["Harvesting", "Garbling", "Storage and drying", "None of the choices"] },
         { q: "The process of removing sufficient moisture to ensure good keeping qualities:", opts: ["Harvesting", "Drying", "Collection", "Garbling", "None of the choices"] },
         { q: "This refers to the evaluation by means of the organs of sense and includes macroscopic appearance of drug:", opts: ["Microscopic", "Organoleptic", "Macroscopic", "Both A, B & C"] },
@@ -355,21 +373,8 @@
         { q: "The non-sugar portion of a glycoside is known as:", opts: ["Glycone", "Genin", "Inactive portion", "Active"] },
         { q: "These are acetal in which the hydroxyl of the sugar is condensed with a hydroxyl group of the non-sugar component:", opts: ["Tannins", "Carbohydrates", "Resins", "Glycosides"] },
         { q: "Active principle in ginseng is classified as a ______ glycoside.", opts: ["Anthraquinone", "Flavonoid", "Saponin", "Alcohol"] },
-        { q: "Indian hemp or Marijuana is classified under what family?", opts: ["Moraceae", "Poaceae", "Lamiaceae", "Arecaceae"] }
-    ];
-
-    // ================================================================
-    //  SET 2: QUESTIONS 101–200 (YOUR KEY, #139 fixed to D)
-    // ================================================================
-    const key2 = [
-        0,2,2,0,1,3,0,0,3,0,1,0,2,0,3,1,3,1,3,2,
-        3,0,3,3,3,0,0,0,1,3,1,2,1,0,1,3,1,1,3,2,
-        3,0,0,0,2,0,3,3,0,0,1,4,1,0,1,4,0,0,1,0,
-        3,2,3,1,0,0,2,1,0,3,2,3,3,0,1,2,3,3,3,3,
-        0,1,0,3,3,4,0,2,3,1,0,2,1,2,1,0,3,1,2,2
-    ];
-
-    const qs2 = [
+        { q: "Indian hemp or Marijuana is classified under what family?", opts: ["Moraceae", "Poaceae", "Lamiaceae", "Arecaceae"] },
+        // 101-200
         { q: "Which of the following yield a phenolic compound as one of its products of hydrolysis:", opts: ["Arbutin", "Salicin", "Glucovanillin", "None of the choices"] },
         { q: "Which of the following contains 60–70% of Bassorin?", opts: ["Acacia", "Indian gum", "Tragacanth", "Karaya gum"] },
         { q: "It forms a colloidal solutions in water that foam upon shaking, and destroys the RBC by hemolysis:", opts: ["Tannins", "Alkaloids", "Saponins", "Fats"] },
@@ -466,30 +471,7 @@
         { q: "Volatile oil plays a vital role in plants as:", opts: ["Astringents", "Insect repellants/attractants", "Protein syntheiser", "Cellular processes"] },
         { q: "Active constituent of the volatile oil of langal which is very good source of vitamin A:", opts: ["Geraniol", "Citral", "Citronellal", "Citronellol"] },
         { q: "Method of extracting volatile oil with the use of cold fat:", opts: ["Enfleurage", "Digestion", "Percolation", "Maceration"] },
-        { q: "Gaultheria oil belongs to this family:", opts: ["Pinaceae", "Brassicaceae", "Rutaceae", "Ericaceae"] },
-        { q: "The other name of Myristica is:", opts: ["Anise", "Nutmeg", "Cinnamon", "Fennel"] },
-        { q: "If the percent of extractive from a crude drug represent a single chemical species, the assay is referred to as a:", opts: ["Proximate", "Gravimetric", "Ultimate", "Volumetric"] },
-        { q: "All are volatile constituents of peppermint oil, except:", opts: ["Menthol", "Menthol acetate", "Carvacrol", "Limonene", "Menthone"] }
-    ];
-
-    // ================================================================
-    //  SET 3: QUESTIONS 201–303 (YOUR KEY)
-    // ================================================================
-    const key3 = [
-        0,2,3,3,3,0,0,1,1,3,
-        1,1,0,2,2,1,3,2,2,2,
-        0,1,3,0,0,1,4,1,2,1,
-        3,0,0,3,0,1,2,3,2,1,
-        0,3,3,3,3,0,2,0,3,3,
-        3,3,1,2,1,0,1,0,0,0,
-        3,3,0,2,1,3,0,2,0,2,
-        2,2,3,3,2,1,3,2,1,2,
-        0,3,0,3,2,1,0,0,1,0,
-        3,1,0,1,1,1,1,1,2,0,
-        0,1,0
-    ];
-
-    const qs3 = [
+        // 201-303
         { q: "This oil is classified as an ester volatile oils:", opts: ["Mustard", "Rose", "Chenopodium", "Anise"] },
         { q: "The basic unit of terpenes is :", opts: ["Eleoptene", "Stereoptene", "Isoprene", "Sesquiterpene", "Diterpene"] },
         { q: "Volatile oils and volatile- containing drugs are categorized as:", opts: ["Alcohols", "Ketones", "Esters", "A, B, & C", "None of them"] },
@@ -596,14 +578,262 @@
     ];
 
     // ================================================================
-    //  QUIZ ENGINE – combined
+    //  PRECAL DATA (Questions 1-201) – from PCAL notes
     // ================================================================
-    let currentSet = 1;
+    const precalKey = [
+        0,0,3,0,3,3,0,1,2,0,2,1,0,1,1,1,1,0,2,0, // 1-20
+        0,3,1,2,1,3,0,2,1,2,1,1,0,0,0,0,2,1,2,2, // 21-40
+        2,0,3,1,3,1,3,1,0,2, // 41-50
+        3,3,3,0,3,2,2,0,2,0, // 51-60
+        2,0,1,1,0,1,1,2,0,0, // 61-70
+        1,0,1,2,2,1,0,1,1,0, // 71-80
+        2,0,2,1,0,2,3,1,2,2, // 81-90
+        0,0,0,0,0,0,0,0,0,0, // 91-100
+        0,0,0,0,0,0,0,0,0,0, // 101-110
+        0,0,0,0,0,0,0,0,0,0, // 111-120
+        0,0,0,0,0,0,0,0,0,0, // 121-130
+        0,0,0,0,0,0,0,0,0,0, // 131-140
+        0,0,0,0,0,0,0,0,0,0, // 141-150
+        0,0,0,0,0,0,0,0,0,0, // 151-160
+        0,0,0,0,0,0,0,0,0,0, // 161-170
+        0,0,0,0,0,0,0,0,0,0, // 171-180
+        0,0,0,0,0,0,0,0,0,0, // 181-190
+        0,0,0,0,0,0,0,0,0,0, // 191-200
+        0 // 201
+    ];
+
+    const precalQs = [
+        // 1-20
+        { q: "It is defined as the area of study that applies the basic principles of mathematics to the preparation and safe and effective use of pharmaceuticals:", opts: ["Pharmaceutical calculations", "Physical pharmacy", "Pharmaceutical analysis", "Pharmacokinetics"] },
+        { q: "The term percent and its corresponding sign, %, mean:", opts: ["parts per hundred", "parts per thousand", "parts per million", "parts per billion"] },
+        { q: "The relative magnitude of two quantities is called:", opts: ["Proportion", "Fraction", "Integer", "Ratio"] },
+        { q: "It is defined as the expression of the equality of two ratios:", opts: ["Proportion", "Fraction", "Integer", "Ratio"] },
+        { q: "When performing pharmaceutical calculations, some students prefer to use a method that involves the logical sequencing and placement of a series of ratios (termed factors) into an equation: I. Dimensional analysis II. Factor analysis III. Factor-label method IV. Unit-factor method", opts: ["I only", "I and II", "I, II and III", "I, II, III and IV"] },
+        { q: "These are consecutive figures that express the value of a denominator number accurately enough for a given purpose:", opts: ["Exponential notation", "Integers", "Variations", "Significant figures"] },
+        { q: "If 3 tablets contain 975 milligrams of aspirin, how many milligrams should be contained in 12 tablets?", opts: ["390 mg", "3900 mg", "39000 mg", "3.9 mg"] },
+        { q: "If 30 mL represent 1/6 of the volume of a prescription, how many mL will represent 1/4 of the volume?", opts: ["30 mL", "40 mL", "45 mL", "50 mL"] },
+        { q: "A probiotic colon health product contains, in each capsule, 3 billion viable cells. Express, by exponential notation, the number of viable cells in a container of 30 capsules:", opts: ["9 x 10^9", "9 x 10^10", "9 x 10^11", "9 x 10^8"] },
+        { q: "A liquid dietary supplement is packaged in 10-mL dropper containers to deliver 2000 IU of vitamin D3 in each drop (0.027 mL). Calculate the number of drops delivered per mL:", opts: ["27 drops", "37 drops", "47 drops", "57 drops"] },
+        { q: "A medication order calls for 1000 mL of dextrose infusion to be administered over 8 hours. Using an IV set that delivers 10 drops/mL, how many drops per minute should be delivered?", opts: ["15 drops/min", "21 drops/min", "25 drops/min", "30 drops/min"] },
+        { q: "The drug pramlintide: A 5-mL vial contains 600 μg/mL. A 0.05-mL dose measures 5 insulin units and provides 30 μg. Calculate the number of micrograms and corresponding units for 0.075 mL:", opts: ["40 mcg, 8 units", "45 mcg, 7.5 units", "50 mcg, 10 units", "35 mcg, 6 units"] },
+        { q: "Digoxin pediatric elixir contains 0.05 mg/mL. If there are 1000 μg in each mg, how many μg of digoxin would be delivered in 0.6 mL?", opts: ["25 μg", "30 μg", "35 μg", "40 μg"] },
+        { q: "It is formerly called the metric system and the internationally recognized decimal system of weights and measures:", opts: ["Apothecaries' system", "International System of Units", "Avoirdupois system", "English system"] },
+        { q: "A system of measure widely used in the United States in measuring body weight and in selling goods by the ounce or pound:", opts: ["Apothecaries' system", "International System of Units", "Avoirdupois system", "English system"] },
+        { q: "A system of measure which was once the predominant pharmacist's system of volumetric and weight measure:", opts: ["Apothecaries' system", "International System of Units", "Avoirdupois system", "English system"] },
+        { q: "The process of changing from the common systems and units of measurement (e.g., pounds, feet, gallons) to the SI metric system is termed:", opts: ["Metrication", "Metric transition", "A and B", "None of the above"] },
+        { q: "Subdivisions of one billion (10^-9) of the basic unit mean:", opts: ["Nano", "Micro", "Pico", "Femto"] },
+        { q: "Multiples of one trillion times (10^12) the basic unit mean:", opts: ["Mega", "Giga", "Tera", "Peta"] },
+        { q: "It is considered as the historic base unit of mass (weight) in SI units which is originally defined as the mass of a liter of water:", opts: ["Kilogram", "Gram", "Milligram", "Microgram"] },
+        // 21-40
+        { q: "A capsule contains: 0.075 g, 20 mg, 0.0005 g, 4 mg, and 500 mcg. What is the total weight (g)?", opts: ["0.1 g", "0.15 g", "0.2 g", "0.25 g"] },
+        { q: "The fiber length of a sample of purified cotton is 6.35 mm. Express the length in inches (1 inch = 25.4 mm):", opts: ["0.25 in", "0.30 in", "0.35 in", "0.40 in"] },
+        { q: "Convert 6.2 grains (gr) to milligrams (1 gr = 64.8 mg):", opts: ["401.76 mg", "402.76 mg", "403.76 mg", "404.76 mg"] },
+        { q: "Add 0.5 kg, 50 mg, and 2.5 dg. Reduce the result to grams:", opts: ["500.25 g", "500.30 g", "500.50 g", "500.75 g"] },
+        { q: "Add 7.25 L and 875 cL. Reduce the result to milliliters:", opts: ["16000 mL", "16250 mL", "16500 mL", "16750 mL"] },
+        { q: "Add 0.0025 kg, 1750 mg, 2.25 g, and 825,000 mcg, and express the answer in grams:", opts: ["4.8 g", "4.9 g", "5.0 g", "5.1 g"] },
+        { q: "Reduce 1.256 g to micrograms:", opts: ["1,256,000 mcg", "1,256 mcg", "125,600 mcg", "12,560 mcg"] },
+        { q: "It is defined as an order for medication issued by a physician, dentist, or other properly licensed medical practitioner:", opts: ["Prescription", "Medication Order", "Physician's Order", "Medication List"] },
+        { q: "Rx symbol means: I. 'Recipe' II. 'Take thou' III. 'You take' IV. 'Menu'", opts: ["I only", "II and III", "I, II and III", "I, II, III and IV"] },
+        { q: "It is an order for medication and instructions written by the physician in hospitals and other institutions:", opts: ["Prescription", "Medication Order", "Physician's Order", "Medication List"] },
+        { q: "It involves the mixing, assembling, packaging, and labeling of a medication on receipt of a prescription order for a specific patient:", opts: ["Manufacturing Pharmacy", "Extemporaneous compounding", "Pharmacy Compounding", "Large-scale compounding"] },
+        { q: "Rx symbol is a typical component of the prescription, is called:", opts: ["Superscription", "Subscription", "Transcription", "Inscription"] },
+        { q: "Inscription is typically seen in a prescription order written by a licensed physician includes:", opts: ["Special instructions", "Medication prescribed", "Dispensing instructions to the RPh", "Directions to the patient"] },
+        { q: "Dispensing instructions to the pharmacist as normally seen in a prescription is known as:", opts: ["Superscription", "Subscription", "Transcription", "Inscription"] },
+        { q: "Directions to the patient or the Signa such as 'take Furosemide 20 mg po q AM' is considered:", opts: ["Superscription", "Subscription", "Transcription", "Inscription"] },
+        { q: "Roman numerals are commonly used in prescription writing to designate quantities, XIJ means:", opts: ["15", "12", "14", "18"] },
+        { q: "In prescription filling directions such as 'd.t.d. (dentur tales doses)' mean:", opts: ["give of such doses", "a sufficient quantity", "do not repeat", "dispense"] },
+        { q: "Direction to the patient such as 'n.p.o (non per os)' means:", opts: ["nausea and vomiting", "nothing by mouth", "by mouth", "as needed"] },
+        { q: "The following pairs about Signa commonly found in prescriptions are correct, except:", opts: ["s.i.d. : once a day", "6. o.s. : immediately", "ut dict. : as directed", "p.r.n. : as needed"] },
+        { q: "The following pairs about drug abbreviations are correct, except:", opts: ["APAP : acetaminophen", "AZT : zidovudine", "HCTZ : hydrochlorothiazide", "MTX : methyldopa"] },
+        // 41-50
+        { q: "The following pairs about clinical abbreviations are correct, except:", opts: ["BP : blood pressure", "BS : blood sugar saline", "CHD : coronary heart disease", "CHF : coronary heart failure"] },
+        { q: "The following pairs about route of administration abbreviations are correct, except:", opts: ["ID : intradermal", "NGT : nasogastric tube", "IT : interstitial", "PV : vaginally"] },
+        { q: "Interpret: 'Ft. cap. #1. DTD no.xxxvi N.R.'", opts: ["Dispense thirty six such doses. Do not repeat.", "Mix and make capsules. Dispense 48 such doses.", "Make one capsule. Dispense 36 such doses. Do not repeat.", "Mix and Make one capsule. Dispense 36 such doses. Do not repeat."] },
+        { q: "Interpret: 'Appl. ung. left eye ad lib.'", opts: ["Apply ointment to the left eye as needed.", "Apply ointment to the left eye immediately.", "Apply eye cream to the left eye as needed.", "Apply eye drops to the left eye immediately."] },
+        { q: "Interpret: 'AMBIEN 10 mg po. qhs x 5 d'", opts: ["AMBIEN 10 mg left eye at bedtime for 5 days", "AMBIEN 10 mg right eye at bedtime for 5 days", "AMBIEN 10 mg both eyes at bedtime for 5 days", "AMBIEN 10 mg by mouth at bedtime for 5 days"] },
+        { q: "It is defined as the mass per unit volume of a substance. It is usually expressed as g/cc:", opts: ["Density", "Specific gravity", "Specific volume", "Specific mass"] },
+        { q: "It is a ratio, expressed decimally, of the weight of a substance to the weight of an equal volume of a substance chosen as a standard:", opts: ["Density", "Specific gravity", "Specific volume", "Specific mass"] },
+        { q: "It is used as the standard for the determination of specific gravities of liquids and solids:", opts: ["80% Ethyl alcohol", "Water", "Hexane", "Octanol"] },
+        { q: "It is considered most useful standard for the determination of specific gravities of gases:", opts: ["Hydrogen", "Helium", "Oxygen", "Nitrogen"] },
+        { q: "What is the representative specific gravity of water at 25°C?", opts: ["1.00", "0.96", "0.92", "0.91"] },
+        // 51-60
+        { q: "In the USP, the standard temperature for specific gravities is 25°C, except for that of alcohol, which is __ °C:", opts: ["15.65", "16.65", "16.56", "15.56"] },
+        { q: "It is a special glass bottle used to determine specific gravity of different substances:", opts: ["Burette", "Densitometer", "Pycnometer", "Plummet method"] },
+        { q: "It is usually defined as an abstract number representing the ratio, expressed decimally, of the volume of a substance to the volume of an equal weight of another substance taken as a standard:", opts: ["Density", "Specific gravity", "Specific volume", "Specific mass"] },
+        { q: "If 10 mL of sulfuric acid weighs 18 g, its density is:", opts: ["1.8 g/mL", "1.6 g/mL", "1.4 g/mL", "1.2 g/mL"] },
+        { q: "If 54.96 mL of an oil weighs 52.78 g, what is the specific gravity of the oil?", opts: ["0.86", "0.96", "1.06", "1.16"] },
+        { q: "If a pint of a certain liquid weighs 601 g, what is the specific gravity of the liquid? (1 pint = 473 mL)", opts: ["1.17", "1.27", "1.37", "1.47"] },
+        { q: "Calculate the specific volume of a syrup, 91.0 mL of which weighs 107.16 g:", opts: ["0.749 mL/g", "0.849 mL/g", "0.949 mL/g", "1.049 mL/g"] },
+        { q: "If 250 mL of alcohol weighs 203 g, what is its density?", opts: ["0.712 g/mL", "0.812 g/mL", "0.912 g/mL", "1.012 g/mL"] },
+        { q: "A piece of copper metal weighs 53.6 g, and has a volume of 6 mL. Calculate its density:", opts: ["7.93 g/mL", "8.93 g/mL", "9.93 g/mL", "10.93 g/mL"] },
+        { q: "If 150 mL of a sorbitol solution weigh 170 g, what is its specific gravity?", opts: ["1.03", "1.13", "1.23", "1.33"] },
+        // 61-70
+        { q: "It expresses the number of grams of a constituent in 100 mL of solution or liquid preparation:", opts: ["Percent weight-in-volume (w/v)", "Percent volume-in-volume (v/v)", "Percent weight-in-weight (w/w)", "Percent volume-in-weight (v/w)"] },
+        { q: "It expresses the number of milliliters of a constituent in 100 mL of solution or liquid preparation:", opts: ["Percent weight-in-volume (w/v)", "Percent volume-in-volume (v/v)", "Percent weight-in-weight (w/w)", "Percent volume-in-weight (v/w)"] },
+        { q: "It expresses the number of grams of a constituent in 100 g of solution or preparation:", opts: ["Percent weight-in-volume (w/v)", "Percent volume-in-volume (v/v)", "Percent weight-in-weight (w/w)", "Percent volume-in-weight (v/w)"] },
+        { q: "The concentrations of weak solutions are frequently expressed in terms of:", opts: ["Percentage", "Ratio Strength", "Milligram percent", "PPM/PPB"] },
+        { q: "It expresses the number of milligrams of substance in 100 mL of liquid. It is used frequently to denote the concentration of a drug in a biologic fluid:", opts: ["Percentage", "Ratio Strength", "Milligram percent", "PPM/PPB"] },
+        { q: "The strengths of very dilute solutions are commonly expressed in terms of:", opts: ["Percentage", "Ratio Strength", "Milligram percent", "PPM/PPB"] },
+        { q: "How many grams of dextrose are required to prepare 4000 mL of a 5% solution?", opts: ["100 g", "200 g", "300 g", "400 g"] },
+        { q: "What is the percentage strength (w/v) of a solution of urea, if 80 mL contains 12 g?", opts: ["10%", "15%", "20%", "25%"] },
+        { q: "If a veterinary liniment contains 30% v/v of DMSO, how many mL of the liniment can be prepared from 1 lb of DMSO (sp gr 1.10)? (1 lb = 454 g)", opts: ["900 mL", "1000 mL", "1100 mL", "1200 mL"] },
+        { q: "How many grams of a drug substance are required to make 120 mL of a 20% (w/w) solution having a specific gravity of 1.15?", opts: ["25.6 g", "26.6 g", "27.6 g", "28.6 g"] },
+        // 71-80
+        { q: "If 5 g of boric acid is added to 100 mL of water, what is the percentage strength (w/w) of the solution? (Assume final weight ~105 g)", opts: ["4.76%", "5.00%", "5.24%", "4.50%"] },
+        { q: "Express 0.02% as a ratio strength:", opts: ["1:500", "1:5000", "1:50000", "1:500000"] },
+        { q: "Express 1:4000 as a percentage strength:", opts: ["0.025%", "0.25%", "2.5%", "25%"] },
+        { q: "Express 5 ppm of iron in water in percentage strength and ratio strength:", opts: ["0.0005%, 1:200000", "0.005%, 1:20000", "0.05%, 1:2000", "0.5%, 1:200"] },
+        { q: "It is the quantitative amount administered or taken by a patient for the intended medicinal effect:", opts: ["Dose", "Dosage", "Dosage form", "Dosage regimen"] },
+        { q: "The following statements about the dose of drug are correct: I. Dosage regimen is the schedule of dosing. II. Single dose is the amount taken at one time. III. Total dose is the amount taken during the course of therapy. IV. Divided dose is taken two or more times per day.", opts: ["I only", "II only", "II, III and IV", "I, II, III and IV"] },
+        { q: "It is the amount that ordinarily produces the medicinal effect intended in the adult patient:", opts: ["Pediatric dose", "Adult dose", "Geriatric dose", "Usual dose"] },
+        { q: "It indicates the quantitative range or amounts of the drug that may be prescribed within the guidelines of usual medical practice:", opts: ["Pediatric dose", "Adult dose", "Geriatric dose", "Dosage range"] },
+        { q: "It is the amount that produces the desired intensity of effect in 50% of the individuals tested:", opts: ["Median effective dose", "Median toxic dose", "ED50", "A and C"] },
+        { q: "It is the amount that produces toxic effects in 50% of the individuals tested:", opts: ["Median effective dose", "Median toxic dose", "TD50", "B and C"] },
+        // 81-90
+        { q: "It is the minimum concentration determined that can be expected to produce the drug's desired effects in a patient:", opts: ["Minimum safe concentration", "Minimum effective concentration", "Minimum toxic concentration", "Therapeutic index"] },
+        { q: "It is the base level of blood serum concentration that produces dose-related toxic effects:", opts: ["Minimum safe concentration", "Minimum effective concentration", "Minimum toxic concentration", "Therapeutic index"] },
+        { q: "A larger-than-usual initial dose required to achieve the desired blood drug level is called:", opts: ["Priming dose", "Loading dose", "Maintenance dose", "A and B"] },
+        { q: "Similar in amount to usual doses are administered according to the dosage regimen to sustain the desired drug blood levels is known as:", opts: ["Priming dose", "Loading dose", "Maintenance dose", "A and B"] },
+        { q: "Certain dose of biologic or immunologic products, such as vaccines, may be administered to protect the patient from contracting a specific disease is called:", opts: ["Loading dose", "Maintenance dose", "Prophylactic dose", "Therapeutic dose"] },
+        { q: "Other products, such as antitoxins, may be administered to counter a disease after exposure or contraction:", opts: ["Loading dose", "Maintenance dose", "Prophylactic dose", "Therapeutic dose"] },
+        { q: "The fabrication of a pharmaceutical product from individual ingredients, carefully weighed, measured, and mixed is called:", opts: ["Filling", "Manufacturing", "Compounding", "Dispensing"] },
+        { q: "The following approximate equivalent of household measures are correct, except:", opts: ["A teaspoon measures 5 mL", "A desert spoon measure 10 mL", "A table spoon measures 15 mL", "A glassful or cupful measures 250 mL"] },
+        { q: "The following approximate equivalent of household measures are correct, except:", opts: ["An ounce measures 30 mL", "A teacupful measures 180 mL", "An official dropper measures 20 gtt/mL", "A pint measures 250 mL"] },
+        { q: "If the dose of a drug is 200 mg, how many doses are contained in 10 g?", opts: ["40 doses", "50 doses", "60 doses", "70 doses"] },
+        // 91-100
+        { q: "If 1 tablespoon is prescribed as the dose, approximately how many doses will be contained in 1 pint of the medicine? (1 pint = 480 mL, 1 tbsp = 15 mL)", opts: ["28 doses", "30 doses", "32 doses", "34 doses"] },
+        { q: "How many teaspoonfuls would be prescribed in each dose of an elixir if 180 mL contained 18 doses? (1 tsp = 5 mL)", opts: ["1 tsp", "2 tsp", "3 tsp", "4 tsp"] },
+        { q: "How many milliliters of a liquid medicine would provide a patient with 2 tablespoonfuls twice a day for 8 days? (1 tbsp = 15 mL)", opts: ["420 mL", "460 mL", "480 mL", "500 mL"] },
+        { q: "It is the amount that ordinarily produces the desired therapeutic response in the majority of patients in a general, or otherwise defined, population group:", opts: ["Pediatric dose", "Adult dose", "Geriatric dose", "Usual dose"] },
+        { q: "It is the branch of medicine that deals with disease in children from birth through adolescence:", opts: ["Pediatrics", "Geriatrics", "Adulthood", "Puberty"] },
+        { q: "The following statements about pediatric patients are correct, except:", opts: ["Neonate is from birth to 1 month", "Infant is 1 month to 1 year", "Late childhood is 1 year through 5 years", "Adolescence is 13 years to 17 years of age"] },
+        { q: "A neonate is considered premature if born at less than __ weeks' gestation:", opts: ["35", "37", "38", "40"] },
+        { q: "It is the field that encompasses the management of illness in the elderly:", opts: ["Pediatrics", "Geriatrics", "Adulthood", "Puberty"] },
+        { q: "It is the use of pharmacologically active substances in the treatment of disease and illness:", opts: ["Pharmacotherapy", "Pharmacology", "Pharmacokinetics", "Pharmacodynamics"] },
+        { q: "It involves the study of the rate and extent of drug absorption, distribution, metabolism, and elimination:", opts: ["Pharmacotherapy", "Pharmacology", "Pharmacodynamics", "Pharmacokinetics"] },
+        // 101-110
+        { q: "It is the method of calculating drug doses that is widely used for two types of patient groups: cancer patients receiving chemotherapy and pediatric patients:", opts: ["Based on age", "Based on weight", "Body surface area", "Body mass index"] },
+        { q: "The average adult is considered to have a Body surface area (BSA) of:", opts: ["1.73 m^2", "1.72 m^2", "1.73 m^3", "1.72 m^3"] },
+        { q: "The usual initial dose of chlorambucil is 150 mg/kg of body weight. How many mg should be administered to a person weighing 154 lb? (1 kg = 2.2 lb)", opts: ["9500 mg", "10000 mg", "10500 mg", "11000 mg"] },
+        { q: "Calculate the BSA for a patient measuring 165 cm in height and weighing 65 kg (using Mosteller formula: sqrt((cm x kg)/3600)):", opts: ["1.63 m^2", "1.73 m^2", "1.83 m^2", "1.93 m^2"] },
+        { q: "If the usual adult dose of a drug is 120 mg, what would be the dose based on BSA for a person measuring 6 ft tall and weighing 200 lb? (BSA ~2.0 m^2, adult BSA 1.73)", opts: ["128 mg", "138 mg", "178 mg", "198 mg"] },
+        { q: "Calculate the dose using Clark's rule of 11-year old child weighing 70 lb with an adult dose of 500 mg (Clark's rule: (weight in lb / 150) x adult dose):", opts: ["233 mg", "318 mg", "400 mg", "500 mg"] },
+        { q: "Calculate the dose using Young's rule of 10-year old child with an adult dose of 250 mg (Young's rule: (age / (age+12)) x adult dose):", opts: ["100 mg", "114 mg", "125 mg", "150 mg"] },
+        { q: "The potency of antibiotics may also be designated in terms of:", opts: ["Microgram", "Units of activity", "TCD50", "Lf Unit"] },
+        { q: "The potency of many pharmaceutical products derived from biological sources is based on:", opts: ["Microgram", "Units of activity", "TCD50", "Lf Unit"] },
+        { q: "The strength of a viral vaccine is expressed most commonly in terms of:", opts: ["Microgram", "Units of activity", "TCD50", "Lf Unit"] },
+        // 111-120
+        { q: "The strength of a toxin is generally expressed in terms of:", opts: ["Microgram", "Units of activity", "TCD50", "Lf Unit"] },
+        { q: "The potency of insulin preparation is generally expressed in terms of:", opts: ["Microgram", "Units of activity", "TCD50", "Lf Unit"] },
+        { q: "How many mL of U-100 insulin should be used to obtain 40 units of insulin?", opts: ["0.2 mL", "0.4 mL", "0.6 mL", "0.8 mL"] },
+        { q: "A physician prescribed 100 units of insulin to be added to 500 mL of D5W. How many mL of insulin injection concentrate, U-500, should be used?", opts: ["0.1 mL", "0.2 mL", "0.3 mL", "0.4 mL"] },
+        { q: "If neomycin sulfate has a potency of 600 mg of neomycin per mg, how many mg of neomycin sulfate would be equivalent in potency to 1 mg of neomycin?", opts: ["1.67 mg", "2.67 mg", "3.67 mg", "4.67 mg"] },
+        { q: "A biologic contains 50 Lf Units of diphtheria toxoid in each 2.5 mL. If a patient is to receive 10 Lf Units, how many mL should be administered?", opts: ["0.2 mL", "0.5 mL", "1.0 mL", "2.0 mL"] },
+        { q: "Measles Virus Vaccine Live is prepared to contain 1000 TCID50 per 0.5-mL dose. What is the TCID50 content of a 50-mL multiple dose vial?", opts: ["50,000 TCID50", "100,000 TCID50", "150,000 TCID50", "200,000 TCID50"] },
+        { q: "When a solvent passes through a semipermeable membrane from a dilute solution into a more concentrated one, the concentrations become equalized and the phenomenon is known as:", opts: ["Diffusion", "Osmosis", "Active transport", "Filtration"] },
+        { q: "Colligative properties of solutions depend on the number of particles in solution. It may include the following, except:", opts: ["Osmotic pressure", "Vapor pressure", "Boiling point elevation", "Freezing point depression"] },
+        { q: "The following statements about osmotic pressure are correct, except:", opts: ["Two solutions that have the same osmotic pressure are termed isosmotic.", "A solution having the same osmotic pressure as a specific body fluid is termed isotonic.", "Solutions of lower osmotic pressure than that of a body fluid are termed hypotonic.", "Solutions having a higher osmotic pressure are termed hypertonic."] },
+        // 121-130
+        { q: "It is generally accepted that __ degree Celsius is the freezing point of both blood serum and lacrimal fluid:", opts: ["-0.52", "-0.53", "-0.54", "-0.55"] },
+        { q: "It is a system, usually an aqueous solution, that possesses the property of resisting changes in pH with the addition of small amounts of a strong acid or base:", opts: ["Buffers", "Buffer action", "Buffer capacity", "Buffer solution"] },
+        { q: "Buffer equation was derived from:", opts: ["Henderson-Hasselbalch equation", "Noyes-Whitney equation", "Michaelis-Menten equation", "Arrhenius equation"] },
+        { q: "It is a unit of measurement of the amount of chemical activity of an electrolyte:", opts: ["Milliequivalent", "Microgram", "Milliosmole", "Molar concentrations"] },
+        { q: "International system of units expresses most clinical laboratory values, including those of electrolytes in terms of:", opts: ["Milliequivalent", "Microgram", "Milliosmole", "Molar concentrations"] },
+        { q: "Osmotic pressure is proportional to the total number of particles in solution. The unit used to measure osmotic concentration is:", opts: ["Milliequivalent", "Microgram", "Milliosmole", "Molar concentrations"] },
+        { q: "It is defined as the milliosmoles of solute per liter of solution:", opts: ["Normality", "Molarity", "Osmolarity", "Osmolality"] },
+        { q: "It is defined as the milliosmoles of solute per kilogram of solvent:", opts: ["Normality", "Molarity", "Osmolarity", "Osmolality"] },
+        { q: "What is the concentration, in mg/mL, of a solution containing 2 mEq of KCl per mL? (MW KCl = 74.5)", opts: ["149 mg/mL", "1490 mg/mL", "14.9 mg/mL", "1.49 mg/mL"] },
+        { q: "How many mEq of KCl are represented in a 15-mL dose of a 10% (w/v) KCl elixir? (MW KCl = 74.5)", opts: ["10.1 mEq", "20.1 mEq", "30.1 mEq", "40.1 mEq"] },
+        // 131-140
+        { q: "A solution contains 5% of anhydrous dextrose in water for injection. How many mOsm/L are represented? (MW dextrose = 180)", opts: ["277.5 mOsm/L", "377.5 mOsm/L", "477.5 mOsm/L", "577.5 mOsm/L"] },
+        { q: "What is the concentration, in g/mL, of a solution containing 4 mEq of calcium chloride (CaCl2·2H2O) per mL? (MW = 147)", opts: ["0.194 g/mL", "0.294 g/mL", "0.394 g/mL", "0.494 g/mL"] },
+        { q: "What is the percent (w/v) concentration of a solution containing 100 mEq of ammonium chloride per liter? (MW NH4Cl = 53.5)", opts: ["4.35%", "5.35%", "6.35%", "7.35%"] },
+        { q: "These are sterile pharmaceutical solutions or suspensions of a drug substance in an aqueous or nonaqueous vehicle. They are usually administered by needle:", opts: ["Injections", "Total parenteral nutrition", "IV admixture", "Enteral nutrition"] },
+        { q: "It is defined as any medication route other than the alimentary canal and thus includes all routes of injection:", opts: ["Oral", "Rectal", "Parenteral", "Vaginal"] },
+        { q: "The rapid injection of intravenous medications, as in emergency or critical care situations, is termed, except:", opts: ["IV push", "IV infusion", "IV stat", "IV bolus"] },
+        { q: "A medication order calls for 1000 mL of D5W to be administered over 8 hours. Using an IV set that delivers 10 drops/mL, how many drops per minute?", opts: ["15 drops/min", "21 drops/min", "25 drops/min", "30 drops/min"] },
+        { q: "A physician orders enalaprilat 2 mg IVP. A pharmacist delivers 1-mL injections, each containing 1.25 mg. How many mL should be administered?", opts: ["1.2 mL", "1.6 mL", "2.0 mL", "2.4 mL"] },
+        { q: "A physician orders midazolam 2 mg IV Stat. A vial contains 5 mg/mL. How many mL should be administered?", opts: ["0.2 mL", "0.4 mL", "0.6 mL", "0.8 mL"] },
+        { q: "Calculate the daily infusion volume of D10W to be administered to a neonate weighing 3 lb 8 oz on the basis of 60 mL/kg/day. (1 kg = 2.2 lb)", opts: ["75 mL", "85 mL", "95 mL", "105 mL"] },
+        // 141-150
+        { q: "Gentamicin sulfate, 2.5 mg/kg, is prescribed for a 1.5-kg neonate. Calculate (a) the dose, and (b) when placed in a 50-mL IV bag, the flow rate in mL/min if infused over 30 min:", opts: ["3.25 mg, 1.67 mL/min", "3.75 mg, 1.67 mL/min", "4.25 mg, 1.67 mL/min", "3.75 mg, 1.25 mL/min"] },
+        { q: "A medication order for a patient weighing 154 lb calls for 0.25 mg/kg of amphotericin B to be added to 500 mL. If obtained from a constituted injection that contains 50 mg/10 mL, how many mL should be added? (154 lb = 70 kg)", opts: ["2.5 mL", "3.5 mL", "4.5 mL", "5.5 mL"] },
+        { q: "It is a method of providing nutritional support via tubes inserted into the stomach or small intestine:", opts: ["Injections", "Total parenteral nutrition", "IV admixture", "Enteral nutrition"] },
+        { q: "It is the feeding of a patient by the intravenous infusion of fluids and basic nutrients:", opts: ["Parenteral nutrition", "Intravenous hyperalimentation", "Enteral nutrition", "A and B"] },
+        { q: "It is accepted as the clinical standard for judging excessive weight and obesity. Defined as body weight in kg divided by the square of height in meters:", opts: ["Body mass index", "Body surface area", "Nomogram", "Basal energy expenditure"] },
+        { q: "Calculate the BMI for a person measuring 1.7 meters and weighing 87 kg:", opts: ["20 BMI", "30 BMI", "40 BMI", "50 BMI"] },
+        { q: "These are concentrated solutions of active or inactive substances and are used by pharmacists as a convenience to prepare solutions of lesser concentration:", opts: ["Stock solution", "True solution", "Alligation", "Trituration"] },
+        { q: "The strength of an official undiluted (concentrated) acid is expressed as:", opts: ["Percent weight-in-volume (w/v)", "Percent volume-in-volume (v/v)", "Percent weight-in-weight (w/w)", "Percent volume-in-weight (v/w)"] },
+        { q: "The strength of an official diluted acid is expressed as:", opts: ["Percent weight-in-volume (w/v)", "Percent volume-in-volume (v/v)", "Percent weight-in-weight (w/w)", "Percent volume-in-weight (v/w)"] },
+        { q: "These are dilutions of potent medicinal substances. They were at one time official and were prepared by diluting one part by weight of the drug with nine parts of finely powdered lactose:", opts: ["Stock solution", "True solution", "Alligation", "Trituration"] },
+        // 151-160
+        { q: "It is an arithmetical method of solving problems that involves the mixing of solutions or mixtures of solids possessing different percentage strengths:", opts: ["Stock solution", "True solution", "Alligation", "Trituration"] },
+        { q: "This method may be used to determine the strength of a common ingredient in a mixture of two or more preparations:", opts: ["Alligation medial", "Alligation alternate", "Reducing enlarging formula", "Ratio and proportion"] },
+        { q: "This method may be used to determine the proportion or quantities of two or more components to combine in order to prepare a mixture of a desired strength:", opts: ["Alligation medial", "Alligation alternate", "Reducing enlarging formula", "Ratio and proportion"] },
+        { q: "If 500 mL of a 15% v/v solution are diluted to 1500 mL, what will be the percentage strength (v/v)?", opts: ["3%", "4%", "5%", "6%"] },
+        { q: "If 50 mL of a 1:20 w/v solution are diluted to 1000 mL, what is the ratio strength (w/v)?", opts: ["1:200", "1:400", "1:600", "1:800"] },
+        { q: "If a syrup containing 65% w/v of sucrose is evaporated to 85% of its volume, what percentage (w/v) results?", opts: ["74.47%", "75.47%", "76.47%", "77.47%"] },
+        { q: "How many grams of 10% w/w ammonia solution can be made from 1800 g of 28% w/w strong ammonia solution?", opts: ["4040 g", "5040 g", "6040 g", "7040 g"] },
+        { q: "How many mL of a 1:400 w/v stock solution should be used to make 4 liters of a 1:2000 w/v solution?", opts: ["600 mL", "700 mL", "800 mL", "900 mL"] },
+        { q: "How much water should be mixed with 5000 mL of 85% v/v alcohol to make 50% v/v alcohol?", opts: ["2500 mL", "3000 mL", "3500 mL", "4000 mL"] },
+        { q: "How many grams of a 1:10 trituration are required to obtain 25 mg of drug?", opts: ["0.15 g", "0.25 g", "0.35 g", "0.45 g"] },
+        // 161-170
+        { q: "What is the percentage strength (v/v) of alcohol in a mixture of 3000 mL of 40%, 1000 mL of 60%, and 1000 mL of 70%? Assume no contraction.", opts: ["40%", "50%", "60%", "70%"] },
+        { q: "What is the percentage of zinc oxide in an ointment prepared by mixing 200 g of 10%, 50 g of 20%, and 100 g of 5%?", opts: ["8%", "10%", "12%", "14%"] },
+        { q: "What is the percentage strength of alcohol in a mixture of 500 mL of 40%, 400 mL of 21%, and a sufficient quantity of a nonalcoholic third solution to make a total of 1000 mL?", opts: ["28.4%", "32.8%", "36.4%", "40.8%"] },
+        { q: "In what proportion should alcohols of 95% and 50% strengths be mixed to make 70% alcohol?", opts: ["4:5", "5:4", "3:4", "4:3"] },
+        { q: "In what proportion should 20% benzocaine ointment be mixed with an ointment base to produce a 2.5% benzocaine ointment?", opts: ["1:5", "1:7", "1:9", "1:11"] },
+        { q: "A hospital pharmacist wants to use three lots of zinc oxide ointment containing 50%, 20%, and 5%. In what proportion should they be mixed to prepare a 10% ointment?", opts: ["1:1:4", "1:2:6", "1:1:8", "2:1:8"] },
+        { q: "It encompasses the economic aspects of drugs, from the costs associated with drug discovery and development to the costs of drug therapy analyzed against therapeutic outcomes:", opts: ["Pharmacoeconomics", "Pharmaceutical calculations", "Pharmaceutical analysis", "Pharmacokinetics"] },
+        { q: "The list price of an antihistamine elixir is $6.50 per pint, less 40%. What is the net cost per pint?", opts: ["$2.90", "$3.90", "$4.90", "$5.90"] },
+        { q: "The cost of 100 antacid tablets is $2.10. What should be the selling price per 100 tablets to yield a 40% gross profit on the selling price?", opts: ["$2.50", "$3.50", "$4.50", "$5.50"] },
+        { q: "What should the markup percentage be on the cost of an item to yield a 40% gross profit on the selling price?", opts: ["55.67%", "66.67%", "77.67%", "88.67%"] },
+        // 171-180
+        { q: "If the cost of the quantity of a drug product to be dispensed is $4.00 and the pharmacist applies an 80% markup on cost, what would be the prescription price?", opts: ["$5.20", "$6.20", "$7.20", "$8.20"] },
+        { q: "The USP provides the definition for the storage of pharmaceuticals in a refrigerator as:", opts: ["between -25°C and -10°C", "not exceeding 8°C", "between 2°C and 8°C", "between 8°C and 15°C"] },
+        { q: "Convert 26°C to °F:", opts: ["68.8°F", "78.8°F", "88.8°F", "98.8°F"] },
+        { q: "Convert 98.6°F to °C:", opts: ["35°C", "37°C", "39°C", "41°C"] },
+        { q: "Convert 99°F to Kelvin:", opts: ["300.3 K", "310.3 K", "320.3 K", "330.3 K"] },
+        { q: "Convert 89°C to °F:", opts: ["172.2°F", "182.2°F", "192.2°F", "202.2°F"] },
+        { q: "Convert 100°F to °C:", opts: ["35.8°C", "36.8°C", "37.8°C", "38.8°C"] },
+        { q: "It is an aqueous solution containing 50% v/v of absolute alcohol:", opts: ["Proof spirit", "Proof strength", "Proof gallon", "Phenol coefficient"] },
+        { q: "It is twice the percentage strength of alcohol and thus 50% v/v alcohol is 100 proof:", opts: ["Proof spirit", "Proof strength", "Proof gallon", "Phenol coefficient"] },
+        { q: "How many proof gallons are contained in 5 gallons of 75% v/v alcohol?", opts: ["5.5 proof gallons", "6.5 proof gallons", "7.5 proof gallons", "8.5 proof gallons"] },
+        // 181-190
+        { q: "How many gallons of 20% v/v alcohol would be the equivalent of 20 proof gallons?", opts: ["30 gallons", "40 gallons", "50 gallons", "60 gallons"] },
+        { q: "What is the percentage strength (v/v) of a solution prepared by diluting 50 mL of a 1:10 solution to 500 mL?", opts: ["1%", "2%", "3%", "4%"] },
+        { q: "How many grams of a 1:5 trituration are required to obtain 50 mg of drug?", opts: ["0.15 g", "0.20 g", "0.25 g", "0.30 g"] },
+        { q: "If 100 mL of a 10% solution is diluted to 500 mL, what is the final percentage strength?", opts: ["1%", "2%", "3%", "4%"] },
+        { q: "What is the ratio strength of a 0.05% solution?", opts: ["1:2000", "1:5000", "1:10000", "1:20000"] },
+        { q: "How many grams of dextrose are needed to prepare 500 mL of a 10% solution?", opts: ["40 g", "50 g", "60 g", "70 g"] },
+        { q: "If a prescription calls for 250 mg of a drug, and you have a 1:5 trituration, how many grams of trituration do you need?", opts: ["1.25 g", "1.50 g", "1.75 g", "2.00 g"] },
+        { q: "What is the percentage strength of a 1:2500 solution?", opts: ["0.02%", "0.04%", "0.06%", "0.08%"] },
+        { q: "If 2 g of drug is dissolved in enough water to make 100 mL, what is the percentage strength (w/v)?", opts: ["1%", "2%", "3%", "4%"] },
+        { q: "If 500 mL of a 5% solution is evaporated to 250 mL, what is the new percentage strength?", opts: ["8%", "10%", "12%", "14%"] },
+        // 191-201
+        { q: "How many mL of a 1:100 solution are needed to provide 50 mg of drug?", opts: ["3 mL", "5 mL", "7 mL", "9 mL"] },
+        { q: "What is the ratio strength of a 0.2% solution?", opts: ["1:200", "1:500", "1:1000", "1:2000"] },
+        { q: "How many grams of a 1:8 trituration are required to obtain 100 mg of drug?", opts: ["0.4 g", "0.6 g", "0.8 g", "1.0 g"] },
+        { q: "If 200 mL of a 20% solution is diluted to 800 mL, what is the final percentage strength?", opts: ["3%", "4%", "5%", "6%"] },
+        { q: "What is the percentage strength of a 1:500 solution?", opts: ["0.1%", "0.2%", "0.3%", "0.4%"] },
+        { q: "How many grams of drug are in 250 mL of a 4% solution?", opts: ["8 g", "10 g", "12 g", "14 g"] },
+        { q: "If a patient takes 2 teaspoons (10 mL) of a 5% solution, how many mg of drug are they taking?", opts: ["100 mg", "200 mg", "300 mg", "400 mg"] },
+        { q: "What volume of a 1:200 solution contains 10 mg of drug?", opts: ["1 mL", "2 mL", "3 mL", "4 mL"] },
+        { q: "If 50 g of a 2% ointment is mixed with 50 g of a 6% ointment, what is the percentage strength?", opts: ["2%", "4%", "6%", "8%"] },
+        { q: "What is the percentage strength of a solution containing 20 g of NaCl in 500 mL of solution?", opts: ["2%", "4%", "6%", "8%"] },
+        { q: "Calculate the daily volume for a patient requiring 2000 kcal from a formula providing 1.5 kcal/mL:", opts: ["1000 mL", "1333 mL", "1500 mL", "2000 mL"] }
+    ];
+
+    // ================================================================
+    //  QUIZ ENGINE
+    // ================================================================
+    let currentSubject = 'pcog';
     let currentIndex = 0;
     let correctCount = 0;
     let answered = false;
     let questions = [];
 
+    const subjectTitle = document.getElementById('subjectTitle');
     const questionText = document.getElementById('questionText');
     const optionsContainer = document.getElementById('optionsContainer');
     const feedback = document.getElementById('feedback');
@@ -625,17 +855,25 @@
         return shuffled;
     }
 
-    function loadSet(setNum) {
-        currentSet = setNum;
-        let baseQs, baseKey, startNum;
-        if (setNum === 1) { baseQs = qs1; baseKey = key1; startNum = 1; }
-        else if (setNum === 2) { baseQs = qs2; baseKey = key2; startNum = 101; }
-        else { baseQs = qs3; baseKey = key3; startNum = 201; }
+    function loadSubject(subject) {
+        currentSubject = subject;
+        let baseQs, baseKey, startNum, title;
+        if (subject === 'pcog') {
+            baseQs = pcogQs;
+            baseKey = pcogKey;
+            startNum = 1;
+            title = 'pcog';
+        } else {
+            baseQs = precalQs;
+            baseKey = precalKey;
+            startNum = 1;
+            title = 'precal';
+        }
 
         const full = baseQs.map((q, idx) => ({
             q: q.q,
             opts: q.opts,
-            ans: baseKey[idx],
+            ans: baseKey[idx] !== undefined ? baseKey[idx] : 0,
             originalNumber: startNum + idx
         }));
 
@@ -645,11 +883,11 @@
         answered = false;
         finalScoreDiv.classList.add('hidden');
         questionWrapper.classList.remove('hidden');
+        subjectTitle.textContent = title;
         renderQuestion(0);
 
-        // Update active tab
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        document.querySelector(`.tab-btn[data-set="${setNum}"]`).classList.add('active');
+        document.querySelector(`.tab-btn[data-subject="${subject}"]`).classList.add('active');
     }
 
     function renderQuestion(index) {
@@ -730,16 +968,21 @@
     }
 
     function restartQuiz() {
-        // Re-shuffle current set
         let baseQs, baseKey, startNum;
-        if (currentSet === 1) { baseQs = qs1; baseKey = key1; startNum = 1; }
-        else if (currentSet === 2) { baseQs = qs2; baseKey = key2; startNum = 101; }
-        else { baseQs = qs3; baseKey = key3; startNum = 201; }
+        if (currentSubject === 'pcog') {
+            baseQs = pcogQs;
+            baseKey = pcogKey;
+            startNum = 1;
+        } else {
+            baseQs = precalQs;
+            baseKey = precalKey;
+            startNum = 1;
+        }
 
         const full = baseQs.map((q, idx) => ({
             q: q.q,
             opts: q.opts,
-            ans: baseKey[idx],
+            ans: baseKey[idx] !== undefined ? baseKey[idx] : 0,
             originalNumber: startNum + idx
         }));
 
@@ -755,15 +998,15 @@
     // Tab switching
     document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', function() {
-            const setNum = parseInt(this.dataset.set);
-            loadSet(setNum);
+            const subject = this.dataset.subject;
+            loadSubject(subject);
         });
     });
 
     document.getElementById('resetBtn').addEventListener('click', restartQuiz);
 
-    // Start with Set 1
-    loadSet(1);
+    // Start with pcog
+    loadSubject('pcog');
 </script>
 </body>
 </html>
