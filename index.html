@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pcog + precal – Review Rumble</title>
+    <title>precal – Rumble Test</title>
     <style>
         * {
             box-sizing: border-box;
@@ -39,29 +39,6 @@
             color: #0b1a2e;
             font-weight: 700;
             font-size: 1.3rem;
-        }
-        .tabs {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .tab-btn {
-            background: #dde5ed;
-            border: none;
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: #1e3a5f;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .tab-btn:hover {
-            background: #c0d0df;
-        }
-        .tab-btn.active {
-            background: #1e3a5f;
-            color: white;
         }
         .badge {
             background: #1e3a5f;
@@ -205,8 +182,6 @@
         }
         @media (max-width: 600px) {
             .quiz-container { padding: 20px 16px; }
-            .header { flex-direction: column; align-items: stretch; }
-            .tabs { justify-content: center; }
             .question-text { font-size: 1rem; padding: 16px; }
             .option-btn { padding: 12px 16px; font-size: 0.95rem; }
         }
@@ -216,12 +191,8 @@
 
 <div class="quiz-container" id="app">
     <div class="header">
-        <h2 id="subjectTitle">pcog</h2>
-        <div class="tabs">
-            <button class="tab-btn active" data-subject="pcog">pcog</button>
-            <button class="tab-btn" data-subject="precal">precal</button>
-        </div>
-        <span class="badge" id="counter">1 / 100</span>
+        <h2>precal</h2>
+        <span class="badge" id="counter">1 / 201</span>
     </div>
 
     <div id="questionWrapper">
@@ -236,7 +207,7 @@
     </div>
 
     <div id="finalScore" class="score-final hidden">
-        <h2 id="scoreDisplay">0 / 100</h2>
+        <h2 id="scoreDisplay">0 / 201</h2>
         <p id="scoreMessage">Nice try!</p>
         <button class="reset-btn" style="margin-top:20px;" onclick="restartQuiz()">Restart (Randomize)</button>
     </div>
@@ -244,366 +215,9 @@
 
 <script>
     // ================================================================
-    //  PCOG DATA (Questions 1-303) – COMPLETE
+    //  PRECAL – QUESTIONS 1–201 (without official key, so we shuffle choices)
     // ================================================================
-    const pcogKey = [
-        3,1,1,3,2,2,1,3,1,2,3,0,3,0,3,0,1,3,2,0,
-        1,3,0,1,2,3,1,2,3,0,3,3,0,0,2,3,0,3,0,3,
-        3,0,0,3,1,1,0,0,3,1,3,3,0,1,0,1,2,2,1,2,
-        1,0,3,3,3,0,2,3,1,3,2,3,2,4,4,2,0,0,1,0,
-        2,0,2,0,1,0,2,0,2,2,2,2,3,0,2,2,1,3,2,0,
-        // 101-200
-        0,2,2,0,1,3,0,0,3,0,1,0,2,0,3,1,3,1,3,2,
-        3,0,3,3,3,0,0,0,1,3,1,2,1,0,1,3,1,1,3,2,
-        3,0,0,0,2,0,3,3,0,0,1,4,1,0,1,4,0,0,1,0,
-        3,2,3,1,0,0,2,1,0,3,2,3,3,0,1,2,3,3,3,3,
-        0,1,0,3,3,4,0,2,3,1,0,2,1,2,1,0,3,1,2,2,
-        // 201-303
-        0,2,3,3,3,0,0,1,1,3,
-        1,1,0,2,2,1,3,2,2,2,
-        0,1,3,0,0,1,4,1,2,1,
-        3,0,0,3,0,1,2,3,2,1,
-        0,3,3,3,3,0,2,0,3,3,
-        3,3,1,2,1,0,1,0,0,0,
-        3,3,0,2,1,3,0,2,0,2,
-        2,2,3,3,2,1,3,2,1,2,
-        0,3,0,3,2,1,0,0,1,0,
-        3,1,0,1,1,1,1,1,2,0,
-        0,1,0
-    ];
-
-    const pcogQs = [
-        // 1-100
-        { q: "The following are general steps in the preparation of the crude drug for commercial market, EXCEPT:", opts: ["Harvesting", "Garbling", "Storage and drying", "None of the choices"] },
-        { q: "The process of removing sufficient moisture to ensure good keeping qualities:", opts: ["Harvesting", "Drying", "Collection", "Garbling", "None of the choices"] },
-        { q: "This refers to the evaluation by means of the organs of sense and includes macroscopic appearance of drug:", opts: ["Microscopic", "Organoleptic", "Macroscopic", "Both A, B & C"] },
-        { q: "Drugs classified according to the natural relationship among plants and animals:", opts: ["Zoological arrangement", "Morphological classification", "Chemical classification", "Taxonomic classification"] },
-        { q: "He defined Pharmacognosy as an applied science that deals with the biologic, biochemical and economic features of natural drugs and their constituents:", opts: ["Seydler", "Fluckiger", "Tyler", "Scheele"] },
-        { q: "Plant acid isolated in crystal form from lemon by Scheele in 1784:", opts: ["Tartaric acid", "Lactic acid", "Citric acid", "Nitric acid"] },
-        { q: "The technical term for solvent used during extraction:", opts: ["Menstrual", "Menstruum", "Extract", "Marc"] },
-        { q: "A Greek physician- pharmaco- botanist in 78 AD, the author of De Materia Medica:", opts: ["Hippocrates", "Theophrastus", "Galen", "Dioscorides"] },
-        { q: "The study of the use of chemical agents which are more selectively toxic to the invading organism than to host is known as:", opts: ["Physiology", "Chemotherapy", "Immunology", "Pharmacology"] },
-        { q: "The medicinal use of plant extracts:", opts: ["Medical ethnobotany", "Ethnopharmacology", "Phytotherapy", "Phytochemistry"] },
-        { q: "The step in the preparation of crude drug which consists of the removal of the extraneous matter prior to packaging:", opts: ["Selection", "Drying", "Collection", "Garbling"] },
-        { q: "The new name of the family Gramineae:", opts: ["Poaceae", "Asteraceae", "Caesalpinaceae", "Arecaceae"] },
-        { q: "The new name of the family Palmae:", opts: ["Poaceae", "Asteraceae", "Caesalpinaceae", "Arecaceae"] },
-        { q: "Plant part collected when vegetative processes have ceased:", opts: ["Roots and rhizome", "Flowers", "Leaves", "Seeds"] },
-        { q: "The study of chemicals derived from plants:", opts: ["Medical ethnobotany", "Ethnopharmacology", "Phytotherapy", "Phytochemistry"] },
-        { q: "The region in which the plant or animal yielding the drug grows:", opts: ["Habitat", "Indigenous", "Naturalized", "Cultivated"] },
-        { q: "Which ancient civilization wrote the Ebers Papyrus which contained medicinal uses of plant and animals?", opts: ["Greeks", "Egyptians", "Sumerian", "Babylonians"] },
-        { q: "Which of the following evaluation is best used in the determination of adulterants in powdered drugs?", opts: ["Chemical", "Physical", "Biological", "Microscopic"] },
-        { q: "The originator of the formula for cold cream:", opts: ["Hippocrates", "Theophrastus", "Galen", "Dioscorides"] },
-        { q: "Animal starch is also known as:", opts: ["Glycogen", "Chitin", "Chitosan", "None of the choices"] },
-        { q: "These metabolites are considered waste products but possessing therapeutic effect:", opts: ["Primary", "Secondary", "Both A & B", "None of them"] },
-        { q: "The following are primary metabolites, EXCEPT:", opts: ["Carbohydrate", "Protein", "Fats", "Saponin"] },
-        { q: "Pollen, mold spores, animal dander, and poison ivy are examples of:", opts: ["Allergen", "Antibiotics", "Vitamins", "Hormones"] },
-        { q: "Derivatives of Cyclopentanophenanthrene such as estrogens, androgens, adrenal cortex hormones, cholesterol, aglycones and ergosterol:", opts: ["Antibiotics", "Steroids", "Alkaloids", "Glycosides"] },
-        { q: "A group of complex phenolic compounds capable of combining with proteins:", opts: ["Resin", "Alkaloids", "Tannins", "Glycosides"] },
-        { q: "The substances are active principles secreted by the endocrine glands like glucagon, insulin, oxytocin and vasopressin:", opts: ["Resin", "Protein", "Lipids", "Hormones"] },
-        { q: "A process in which a comminuted drug is extracted of its soluble constituents by the slow passage of suitable solvent through a column of the drug:", opts: ["Maceration", "Percolation", "Digestion", "Decoction"] },
-        { q: "Pharmacognosy embraces:", opts: ["Cultivation, collection and preparation of herbal plants", "Both A & C", "Commerce, identification and preservation of drugs", "None of them"] },
-        { q: "Stages in the preparation of drugs for the commercial market involves:", opts: ["Handwashing", "Both A, B, & C", "Garbling and drying", "None of the choices"] },
-        { q: "In pharmacognosy, drugs may be classified based on the following, EXCEPT:", opts: ["Their price in the market", "Their morphology", "Their chemical constituents", "Their therapeutic application"] },
-        { q: "All are drugs consisting of cremocarp fruits, EXCEPT:", opts: ["Anise", "Fennel", "Caraway", "Cassia"] },
-        { q: "Purpose/s of drying: I. Ensure good keeping qualities II. Facilitate milling and grinding III. Permit the action of enzymes and bacteria IV. It fixes the constituents", opts: ["I & II", "III only", "Both I, II & III", "Both I, II & IV"] },
-        { q: "It refers to a method of obtaining a constituent of a drug by heating the drug to vaporize its chief constituent to a gaseous state and condensing the vapor back to a solid form:", opts: ["Sublimation", "Crystallography", "Microscopy", "Chromatography"] },
-        { q: "Refractive index is used to determine the purity and therapeutic value of:", opts: ["Volatile oil", "Alkaloids", "Resin", "Tannins"] },
-        { q: "The following factors influence secondary constituents of plant drugs, EXCEPT:", opts: ["Heredity", "Ontogeny", "Commerce", "Environment"] },
-        { q: "is a process based on the distribution of a mixture between 2 phases:", opts: ["Painting", "Electrolysis", "Filtration", "Chromatography"] },
-        { q: "This is the solvent most commonly used for the extraction of chlorophyll from leaves:", opts: ["Acetone", "Ethanol", "Dimethylformamide", "Dimethylsulfoxide"] },
-        { q: "The science of the form, structure, properties and classification of crystals:", opts: ["Microchemistry", "Microextraction", "Microsublimation", "Crystallography"] },
-        { q: "The official test animal employed in the standardization of mydriatic drugs such as atropine:", opts: ["Cat", "Dog", "Horses", "Rabbit"] },
-        { q: "Alkaline has a taste description of:", opts: ["Sour", "Sweet", "Salty", "Bitter"] },
-        { q: "A method of evaluating plants according to the type of constituent present:", opts: ["Pharmacological", "Pharmaceutical", "Morphological", "Chemical"] },
-        { q: "A process of extraction which involve the maceration of the drugs for a short period of time with either hot or cold water:", opts: ["Infusion", "Decoction", "Maceration", "Percolation"] },
-        { q: "These are official tests done on living animals as well as on intact or excised organs and which often indicate the strength of a particular drug or its preparation:", opts: ["Bioassays", "Histochemical test", "Microscopic test", "Microbiological test"] },
-        { q: "It is a form of maceration in which gentle heat (40–60°) is applied to the drug mixture:", opts: ["Digestion", "Infusion", "Decoction", "Percolation"] },
-        { q: "This gum has pseudo-plastic property to enable ointments to hold their shape and spread readily:", opts: ["Karaya", "Xanthan", "Locust bean", "Guar", "Indian gum"] },
-        { q: "Because mannitol is absorbed from the GIT and parenterally is not metabolized, then it is used as:", opts: ["Digestant", "Osmotic diuretic", "Acidulant", "Cathartic", "Laxative"] },
-        { q: "Ethanol and citric acid are produced by the cellular respiration of carbohydrates, especially:", opts: ["Glucose", "Sucrose", "Fructose", "Xylose", "Lactose"] },
-        { q: "A glucosan yields glucose units on hydrolysis, while inulin is a :", opts: ["Fructosan", "Hexosan", "Pentosan", "Diosan", "All of the choices"] },
-        { q: "The following are monosaccharides, EXCEPT:", opts: ["Fructose", "Glucose", "Mannose", "Sucrose"] },
-        { q: "It is a purified carbohydrate product obtained from the inner rind of citrus fruits:", opts: ["Lactic acid", "Pectin", "Tartaric acid", "Citric acid"] },
-        { q: "The component of starch that reacts with iodine to form a deep blue complex:", opts: ["Insulin", "Sucrose", "Amylopectin", "Amylose"] },
-        { q: "The most important monosaccharides found in plants:", opts: ["Trioses", "Levulose", "Pentoses", "Hexoses"] },
-        { q: "Substance producing a warm biting sensation:", opts: ["Pungent", "Acid", "Nauseous", "Astringent"] },
-        { q: "The polyglucan used as plasma expander and is formed from sucrose by the action of the enzyme transglucosylase:", opts: ["Inulin", "Dextran", "Gelatin", "Hetastarch"] },
-        { q: "A test for carbohydrates containing protein producing a red-blue or purple ring between the two layers:", opts: ["Molisch test", "Xanthoproteic test", "Ninhydrin test", "Biuret test"] },
-        { q: "Substance producing a bland smooth feeling:", opts: ["Pungent", "Oily", "Mucilaginous", "Astringent"] },
-        { q: "The primary function of plants not present in animals but on which animal and man depend greatly:", opts: ["Respiration", "Glycolysis", "Photosynthesis", "Metabolism"] },
-        { q: "Which of the following is not a polysaccharide:", opts: ["Dextran", "Cellulose", "Sucrose", "Inulin"] },
-        { q: "When crystals of sugar are no longer obtainable, the residual dark colored syrup is:", opts: ["Honey", "Molasses", "Sucrose", "Starch"] },
-        { q: "A milk sugar composed of glucose and galactose:", opts: ["Sucrose", "Galactose", "Lactose", "Fructose"] },
-        { q: "Fermenting enzymes that converts monosaccharides to ethyl alcohol and carbon dioxide:", opts: ["Rennin", "Zymase", "Urease", "Sutlains"] },
-        { q: "Tragacanth is a dried gummy exudates from:", opts: ["Astralagus gummifer", "Astralagus gummifer", "Acacia senegal", "A & B"] },
-        { q: "This sugar upon hydrolysis yields 2 molecules of glucose:", opts: ["Glucose", "Sucrose", "Lactose", "Maltose"] },
-        { q: "These are natural hydrocolloids that may be ionic, anionic or salts of polysaccharides:", opts: ["Mucilages", "Carbohydrates", "Colloids", "Gums", "None of the choices"] },
-        { q: "This is a polysaccharide composed of glucose units joined by β-1,4 linkages and usually forms the primary cell wall of the plants:", opts: ["Suberin", "Lignin", "Cutin", "Cellulose"] },
-        { q: "United fat globules when churned:", opts: ["Butter", "Whey", "Condense milk", "Cheese"] },
-        { q: "The milk left after separation of the cream:", opts: ["Butter", "Butter milk", "Skimmed milk", "Condensed milk"] },
-        { q: "This is prepared by partial evaporation of milk in a vacuum and consequent sterilization in hermetically sealed containers by autoclaving:", opts: ["Butter", "Butter milk", "Whey", "Condensed milk"] },
-        { q: "Trisaccharide that occurs in sugar beets, seeds of cotton, and barley, a non reducing sugar:", opts: ["Gentianose", "Raffinose", "Stachyose", "Melizitose"] },
-        { q: "This is the product obtained by the action of a mixture of nitric and sulfuric acids in cotton:", opts: ["Methylcellulose", "Gums", "Collodion", "Soluble guncotton"] },
-        { q: "A purified carbohydrate product extracted from the brown seaweeds, Macrosystic pyrifera by the use of dilute alkali:", opts: ["Karaya gum", "Gelatin", "Algin", "Carrageenan"] },
-        { q: "The following are homoglycans, EXCEPT:", opts: ["Starch", "Inulin", "Dextran", "Pectin"] },
-        { q: "What is the substance present in chitin that cannot be found in cellulose?", opts: ["Hydroxyl acid", "Acetamide", "Galacturonic acid", "Esters"] },
-        { q: "One of the following is not a medicinal balsam:", opts: ["Storax", "Benzoin", "Styrax", "Tolu", "Methyl salicylate"] },
-        { q: "Among the anthraquinone glycosides, this is not employed as cathartic because it is too irritating to use:", opts: ["Aloe", "Frangula", "Rhubarb", "Senna", "Chrysarobin"] },
-        { q: "Source of arbutin, a phenol containing glycoside:", opts: ["Buckwheat", "Checkerberry", "Bearberry", "Dragonfruit"] },
-        { q: "Which of the following is classified as an alcohol glycoside:", opts: ["Salicin", "Gentisin", "Cantharidin", "Entadin"] },
-        { q: "Which of the following glycosides yield HCN as one of the products of hydrolysis:", opts: ["Amygdalin", "Sinigrin", "Sinalbin", "None of the choices"] },
-        { q: "Which of the following glycosides represent the group of bound poisons:", opts: ["Glucosinolates", "Cyanophore", "Anthraquinone", "Lactone"] },
-        { q: "Most of the glycosides are subject to hydrolysis, resulting the cleavage of glycoside linkages, by:", opts: ["Acid or enzyme", "Alkali", "Both A & B", "None of the choices"] },
-        { q: "Which of the following glycosides yield allyl isothiocyanate as one of the products of hydrolysis:", opts: ["Amygdalin", "Prunasin", "Sinigrin", "Sinalbin"] },
-        { q: "These are derivatives of mandelonitrile:", opts: ["Cyanophore glycosides", "Glucosinolates", "Both A & B", "Saponin"] },
-        { q: "Glycosidic principle obtained from fish berries, Cocculus indicus formerly used as an analeptic:", opts: ["Quassin", "Humulin", "Picrotoxin", "Gentisin"] },
-        { q: "Glycoside found in garlic which possesses anti-platelet, anti-microbial and anti-rheumatic properties:", opts: ["Allicin", "Berberine", "Cantharmin", "Sanguinarine"] },
-        { q: "Flavonoid found in yellow flower pigments:", opts: ["Flavonoids", "Xanthons", "Anthocyanins", "Bioflavonols"] },
-        { q: "It destroys red blood corpuscles by hemolysis and are toxic especially to cold-blooded animals:", opts: ["Saponin glycoside", "Anthraquinone glycosides", "Cyanogenic glycosides", "Flavonol glycosides"] },
-        { q: "Enzymes that hydrolyze a considerable number of glycosides:", opts: ["Invertase", "Maltase", "Emulsin and myrosin", "Lactase"] },
-        { q: "Hallucinogenic agent derived from Cannabis sativa includes:", opts: ["Tetrahydrocannabinol", "Scopolamine", "Emetine", "All of the choices"] },
-        { q: "An oleoresin used extremely as counterirritant:", opts: ["White pine", "Balsam of Peru", "Turpentine", "None of the choices"] },
-        { q: "Glycoside found in cassava:", opts: ["Mandelonitrile", "Cyanohydrine", "Mannihotoxin", "Hydrocyanic acid"] },
-        { q: "Pigment of flowers which is of glycosidic character:", opts: ["Xanthophyll", "Cytochrome", "Anthocyanins", "Lutein"] },
-        { q: "Medicinal effects and potencies of cardio-active glycosides depend on:", opts: ["Digitalase", "Genin structure and glycone component", "Glucose", "Cardiac/cardiotonic effect"] },
-        { q: "This is also known as 4-hydroxy-3-methoxy benzaldehyde popularly used as flavoring agent:", opts: ["Eugenol", "Glycyrrhizin", "Coumarin", "Vanillin"] },
-        { q: "Glycosides are also known as:", opts: ["Sugar-ether", "Sugar-ester", "Sugar-acids", "None of the choices"] },
-        { q: "The enzyme in black mustard seed that hydrolyzes the glycoside:", opts: ["Emulsin", "Amygdalase", "Myrosin", "Papain"] },
-        { q: "Glycosidic volatile oils are obtained by:", opts: ["Expression", "Ecculle method", "Enzymatic hydrolysis", "Destructive distillation"] },
-        { q: "The non-sugar portion of a glycoside is known as:", opts: ["Glycone", "Genin", "Inactive portion", "Active"] },
-        { q: "These are acetal in which the hydroxyl of the sugar is condensed with a hydroxyl group of the non-sugar component:", opts: ["Tannins", "Carbohydrates", "Resins", "Glycosides"] },
-        { q: "Active principle in ginseng is classified as a ______ glycoside.", opts: ["Anthraquinone", "Flavonoid", "Saponin", "Alcohol"] },
-        { q: "Indian hemp or Marijuana is classified under what family?", opts: ["Moraceae", "Poaceae", "Lamiaceae", "Arecaceae"] },
-        // 101-200
-        { q: "Which of the following yield a phenolic compound as one of its products of hydrolysis:", opts: ["Arbutin", "Salicin", "Glucovanillin", "None of the choices"] },
-        { q: "Which of the following contains 60–70% of Bassorin?", opts: ["Acacia", "Indian gum", "Tragacanth", "Karaya gum"] },
-        { q: "It forms a colloidal solutions in water that foam upon shaking, and destroys the RBC by hemolysis:", opts: ["Tannins", "Alkaloids", "Saponins", "Fats"] },
-        { q: "Which of the following pairs is correct:", opts: ["Frangula-anthraquinone glycoside", "Aloe-saponin glycoside", "Senna-phenol glycoside", "Dioscorea-cyanophore glycoside"] },
-        { q: "Cardiac glycosides are obtained from:", opts: ["Gamboges", "Strophanthus", "Opium", "All of them", "None of them"] },
-        { q: "Based on the chemical nature of the aglycone, glycosides may be classified as:", opts: ["Saponin-containing", "Cyanophoric", "Flavonoids", "All of the choices"] },
-        { q: "Anthraquinone glycosides are exemplified by the following, except:", opts: ["Digitalis", "Cascara sagrada", "Frangula", "Aloe", "Rhubard"] },
-        { q: "The principal anthraquinone glycoside of aloe is ______:", opts: ["Barbaloin", "Aloin", "Iso-barbaloin", "Aloe emodin", "None of them"] },
-        { q: "Use of chrysarobin:", opts: ["Cathartic", "Condiment", "Flavorant", "Keratolytic"] },
-        { q: "Glycosides' non- sugar moiety is called:", opts: ["Aglycone", "Agenin", "Glucoside", "Glycone"] },
-        { q: "Glycosides can be hydrolyzed by:", opts: ["Alcohol", "Heat", "Light", "Water"] },
-        { q: "Lily of the valley is employed as cardiac stimulant, this is obtained from:", opts: ["Convallaria majalis", "Digitalis purpurea", "Strophanthus gratus", "Tinospora rumphi"] },
-        { q: "What is the pungent- tasting oil that is produced by the hydrolysis of Sinapis alba?", opts: ["Mustard oil", "Sinalbin", "Acrinylisothiocyanate", "Allylisothiocyanate"] },
-        { q: "This plant is containing quercetin and used as antibiotic and antiseptic:", opts: ["Onion", "Garlic", "Ginger", "Weed"] },
-        { q: "Glycosides found in the Cambal layer of Pine trees:", opts: ["Vanillin", "Coumarin", "Saponin", "Coniferin"] },
-        { q: "All belong to anthraquinone group of glycosides, except:", opts: ["Anthranols", "Saponins", "Aloin-type", "Oxanthrones"] },
-        { q: "Borntrager test is used for the detection of:", opts: ["Saponin", "Alkaloid", "Volatile oils", "Anthraquinone"] },
-        { q: "This is classified as lactone glycoside:", opts: ["Santonin", "Coumarin", "Cantharidin", "Arbutin"] },
-        { q: "Sinigrin is hydrolyzed by the enzyme :", opts: ["Beta-amylase", "Myrosin", "Ptyalin", "Emulsin"] },
-        { q: "The product of amygdalin hydrolysis is/are:", opts: ["Hydrocyanic acid", "Benzaldehyde", "A & B", "None of them"] },
-        { q: "The active constituent of saffron is:", opts: ["Myrosin", "Sinigrin", "Picrosin", "Crosin"] },
-        { q: "is a vesicating principle from Spanish files:", opts: ["Cantharidin", "Picrotoxin", "Crocin", "Picrotin"] },
-        { q: "Which of the following health problems could aggravate by increased consumption of large quantities of licorice?", opts: ["Peptic ulcer", "Addison's disease", "Gastric acidity", "Hypertension"] },
-        { q: "Tannins have the ability to precipitate which is utilized in vegetable tanning which converts animal hides to leather:", opts: ["Fats", "Carbohydrates", "Alkaloids", "Proteins", "Glycosides"] },
-        { q: "The mixtures of polyphenols that is difficult to crystallize:", opts: ["Glycosides", "Resins", "Alkaloids", "Tannins"] },
-        { q: "The usual source of tannins from plants is from the:", opts: ["Barks/stems", "Seeds", "roots", "Rhizomes", "All of these"] },
-        { q: "The following is/are the properties of non-hydrolysable tannins, except:", opts: ["They give a bluish to black color with ferric chloride", "They usually contain phloroglucinol nucleus in part", "They are usually precipitated by bromine water TS", "They yield catechol when heated"] },
-        { q: "The following is/are the properties of the hydrolysable tannins, except:", opts: ["They give a dark green color with ferric chloride TS", "Gallic acid when heated result to formation or pyrogallol", "They yield no precipitate with bromine water TS", "Pyrogallol give soluble compounds with lead acetate"] },
-        { q: "Generally accepted medicinal use of tannins:", opts: ["Tanning of leather", "Astringent", "Laboratory precipitant", "As ingredient in the preparation of ink"] },
-        { q: "Hydrolyzable tannins are characterized as:", opts: ["Yielding gallic acid when hydrolyzed", "Turns bluish-black with Ferric chloride TS", "Converted to pyrogallol on dried distillation", "All of the choices", "None of the choices"] },
-        { q: "The most notable property of tannins utilized in the leather industry:", opts: ["Denature proteins", "Precipitate protein", "Denature proteins and precipitate protein", "None of the above"] },
-        { q: "This is responsible for the astringent and antiseptic actions of tannin:", opts: ["Aldehyde", "Ketone", "Phenolic", "Carboxylic"] },
-        { q: "The following are differences of hydrolysable from non-hydrolysable tannins, except:", opts: ["Hydrolysable tannins form blue-black precipitates with ferric chloride", "Non-hydrolysable tannins decolorize potassium permanganate", "Hydrolysable tannins show no visible result with bromine water", "None of the above choices"] },
-        { q: "Tannins is an effective antidote to poisoning:", opts: ["Alkaloid", "Phosphorous", "Insecticide", "Lead"] },
-        { q: "Another name for which frangula is known for is", opts: ["Cinnamon bark", "Buchthorn bark", "Cascara bark", "Cassia bark"] },
-        { q: "Tannins are characterized as:", opts: ["Amorphous, polyhydroxy-phenolic compounds", "Possessing an astringent taste", "None of the above", "Both A & B"] },
-        { q: "The common name of Areca catechu is:", opts: ["Niogniogan", "Bunga", "Peanut", "Pilinut"] },
-        { q: "The usual source of fixed oils:", opts: ["Flowers", "Seeds", "Leaves", "Stems", "Roots/rhizomes"] },
-        { q: "It is a liquid animal fat:", opts: ["Coconut oil", "Peanut oil", "Theobroma", "Cod liver oil"] },
-        { q: "This is a solid vegetable oil:", opts: ["Coconut oil", "Peanut oil", "Theobroma", "Cod liver oil"] },
-        { q: "These are lipid metabolites formed in the body of animals from unsaturated fatty acids of the diet:", opts: ["Carnauba", "Bayberry", "Spermaceti", "Prostaglandin", "Lanolin"] },
-        { q: "These are esters consisting of glycerol in combination with fatty acids, phosphoric acid and certain nitrogenous compounds:", opts: ["Phospholipids", "Waxes", "Fixed oils", "Sterols"] },
-        { q: "These are esters of high molecular, monohydric alcohols and high molecular fatty acid:", opts: ["Waxes", "Phospholipids", "Glycolipids", "Sphingomyelins"] },
-        { q: "The purified fatlike substance obtained from the wool of sheep:", opts: ["Lanolin", "Cetyl esters wax", "Cysteine", "Spermaceti"] },
-        { q: "The wax present in beeswax is:", opts: ["Ceryl stearate", "Myricyl cerotate", "Myricyl palmitate", "Ceryl plamitate"] },
-        { q: "Component of lecithin and a precursor of acetylcholine:", opts: ["Choline", "Biotin", "Yeast", "PABA"] },
-        { q: "The following fixed oils are used as solvent for IM injections, except:", opts: ["Sesame oil", "Peanut oil", "Corn oil", "Olive oil"] },
-        { q: "A medicinally important lipid which is used as a sclerosing agent:", opts: ["Jojoba oil", "Chaulmoogra oil", "Licopodium", "Sodium morrhuate"] },
-        { q: "Drying properties of vegetable oils is based on the ability to absorb from the air:", opts: ["Oxygen", "Hydrogen", "Helium", "Argon"] },
-        { q: "Fixed oils are frequently extracted from their sources by:", opts: ["Expression", "Steam distillation", "Filtration", "None of the choices"] },
-        { q: "Which of these lipids are used to control the consistency of creams and ointments?", opts: ["Cholesterol", "Waxes", "Stearic acid", "Lecithin"] },
-        { q: "The following chemical constants are used to characterize lipids, :", opts: ["Acid number", "Saponification value", "Iodine number", "Ester number", "All of the choices"] },
-        { q: "The type of rancidity of the oils is due to the free fatty acids liberated when the fat is hydrolyzed:", opts: ["Oxidative", "Hydrolytic", "Any of them", "None of them"] },
-        { q: "A fixed oil obtained from the ripe fruit of a plant sometimes referred to as sweet oil:", opts: ["Olive oil", "Peanut oil", "Soybean oil", "Castor oil", "Sesame oil"] },
-        { q: "Arachis oil is another name for :", opts: ["Olive oil", "Peanut oil", "Soybean oil", "Castor oil", "Sesame oil"] },
-        { q: "Teel oil or benne oil are another names for :", opts: ["Olive oil", "Peanut oil", "Soybean oil", "Castor oil", "Sesame oil"] },
-        { q: "A fixed oil termed as 'food for the gods':", opts: ["Theobroma oil", "Sunflower oil", "Peanut oil", "Safflower oil", "Coconut oil"] },
-        { q: "A substance obtained from the head of the sperm whale, Physeter macrocephalus L.:", opts: ["Spermaceti", "Cetyl ester wax", "Cetyl alcohol", "Stearyl alcohol", "Cetyl laurate"] },
-        { q: "It indicates the number of milligrams of potassium hydroxide required to neutralized the free acids and saponify the esters contained in 1 g of the substance:", opts: ["Acid value", "Saponification value", "Iodine value", "Ester value"] },
-        { q: "This oil is cathartic in action:", opts: ["Castor oil", "Olive oil", "Peanut oil", "Sesame oil"] },
-        { q: "Which of the following statement/s pertaining to lanolin is/are correct: I. Fatlike substance from the wool of Ovis aries II. It contains not more than 0.25% of water III. It is referred to as wool fat IV. It is used as water-absorbable ointment base", opts: ["I only", "I and III", "II and III", "I and IV"] },
-        { q: "These are substances grouped together on the basis of their insolubility in water and solubility in most organic solvents:", opts: ["Alkaloids", "Carbohydrates", "Lipids", "Proteins"] },
-        { q: "An acid which is considered as a universal precursor for fatty acids, lipids and other organic plants products:", opts: ["Gallic acid", "Malic acid", "Citric acid", "Acetic acid"] },
-        { q: "A substance present in soybean that can be found in number of proprietary products that are useful in controlling derange lipid and cholesterol metabolism:", opts: ["Ergoesterol", "Lecithin", "Resin", "Ricin"] },
-        { q: "It is the predominant fatty acid constituent of rapeseed oil from Brassica napus (Brassicaceae):", opts: ["Erucic acid", "Linoleic acid", "Linolenic acid", "Oleic acid"] },
-        { q: "Citrus volatile oils whose aroma is injuriously affected by heat is best obtained by:", opts: ["Expression", "Maceration", "Enfleurage", "Percolation"] },
-        { q: "Oil tubes found in plants under Apiaceae family that contain the volatile oil:", opts: ["Parenchyma cells", "Glandular cells", "Vitae", "Schizogenous passages"] },
-        { q: "Japanese peppermint is solely employed as a source of:", opts: ["Terpinol", "Menthol", "Borneol", "Carvacrol"] },
-        { q: "The principal component of volatile oil:", opts: ["Terpenes", "Aldehyde", "Lactose", "Esters"] },
-        { q: "The active constituent of Clove oil is:", opts: ["Coneferin", "Methyl salicylate", "Anethol", "Eugenol"] },
-        { q: "A ketone volatile oil that is used as antipruritis:", opts: ["Eucalyptus", "Spearmint", "Camphor", "Peppermint"] },
-        { q: "All of these are volatile oils that are used as condiments, except:", opts: ["Anise", "Olive oil", "Nutmeg", "Eucalyptus oil (Rubefacient)"] },
-        { q: "The volatile oil from this plant is an Anethole:", opts: ["Almond", "Turpentine", "Clove", "Anise"] },
-        { q: "This plant is a source of drug for antimalaria and anticancer:", opts: ["Artemisia annua", "Gingko biloba", "Coleus forskohlii", "Piper nigrum"] },
-        { q: "Which of the following is phenol volatile oil?", opts: ["Anise", "Thyme", "Fennel", "Eucalyptus"] },
-        { q: "Source of castor oil:", opts: ["Jatropha curas", "Michelia champaca", "Ricinus communis", "Croton tiglium"] },
-        { q: "Which of the following is the active constituents of wintergreen oil:", opts: ["Phenol", "Alcohol", "Menthol", "Methyl salicylate"] },
-        { q: "Volatile oil are isolated by:", opts: ["Solvent extraction", "Destructive distillation", "Steam distillation", "All of the choices"] },
-        { q: "Volatile oils may occur in the of the plant:", opts: ["Oil cells", "Glandular hairs", "Ducts", "A, B, & C", "None of the choices"] },
-        { q: "Volatile are used for", opts: ["Therapeutic action", "Flavoring", "Perfumery", "All of the choices"] },
-        { q: "Volatile oils are usually obtained by steam distillation, with the exception of the oils from:", opts: ["Pinaceae", "Rutaceae", "Umbelliferae", "Rosaceae"] },
-        { q: "Ascaridolis obtained from the fresh flower and fruits of:", opts: ["Cajuput", "Chenepodium", "Lavender", "Bergamot"] },
-        { q: "Ascaridol, a volatile oil constituent obtained from the chenopodium oil is/an:", opts: ["Oxide", "Furan derivative", "Alcohol", "Phenol"] },
-        { q: "Which of the following oil is not an alcohol containing volatile oils:", opts: ["Peppermint", "Cardamon", "Coriander", "Lemon"] },
-        { q: "In the enflurege method, the fatty product impregnated with the floral odor is called:", opts: ["Absolutes", "Terpenes", "Concretes", "Pomade"] },
-        { q: "Oils which are lighter than water are usually rich in the following, except:", opts: ["Alcohol", "Hydrocarbon", "Esters", "Ketone", "Aldehyde"] },
-        { q: "Juniper tar oil is obtained from the woody portion of the tree and also known as:", opts: ["Cade oil", "Neroli oil", "Fennel oil", "Sassafras oil"] },
-        { q: "Each of the following volatile oils has an aldehyde as a major constituent, except:", opts: ["Ceylon cinnamon oil", "Lemon oil", "Camphor oil", "Cassia cinnamon oil"] },
-        { q: "Each of the following volatile oil has a hydrocarbon as a major constituent, except:", opts: ["Turpentine oil", "Lemon oil", "Pepper oil", "Rose oil"] },
-        { q: "The following are alcohol containing volatile oil, except:", opts: ["Peppermint", "Cardamon", "Coriander", "Rose"] },
-        { q: "The solid, oxidized hydrocarbon portion of volatile oils:", opts: ["Stearoptene", "Eleoptene", "Stearic acid", "None of the choices"] },
-        { q: "It contains ocimene, eugenol and pimene and a decoction of this herb is for treatment of cough:", opts: ["Foeniculum vulgare", "Bixa orellana", "Ocimum basilicum", "None of the choices"] },
-        { q: "Component of volatile oil which is responsible for its antiseptic and germicidal action:", opts: ["Ethers", "Phenols", "Hydrocarbons", "Esters"] },
-        { q: "Volatile oil plays a vital role in plants as:", opts: ["Astringents", "Insect repellants/attractants", "Protein syntheiser", "Cellular processes"] },
-        { q: "Active constituent of the volatile oil of langal which is very good source of vitamin A:", opts: ["Geraniol", "Citral", "Citronellal", "Citronellol"] },
-        { q: "Method of extracting volatile oil with the use of cold fat:", opts: ["Enfleurage", "Digestion", "Percolation", "Maceration"] },
-        // 201-303
-        { q: "This oil is classified as an ester volatile oils:", opts: ["Mustard", "Rose", "Chenopodium", "Anise"] },
-        { q: "The basic unit of terpenes is :", opts: ["Eleoptene", "Stereoptene", "Isoprene", "Sesquiterpene", "Diterpene"] },
-        { q: "Volatile oils and volatile- containing drugs are categorized as:", opts: ["Alcohols", "Ketones", "Esters", "A, B, & C", "None of them"] },
-        { q: "Volatile oils: I. Cannot be distilled from natural sources II. Consists of glyceryl esters of fatty acids III. Leave a permanent grease spot on paper IV. Do not become rancid", opts: ["I, II, III", "II and III", "III only", "IV only"] },
-        { q: "Volatile oils are differentiated from fixed oils by:", opts: ["Acrolein test", "Iodine test", "Ozasone test", "Stain"] },
-        { q: "The following statements are true about volatile oils, except:", opts: ["They are odoriferous principles of plants and animals", "Most are soluble in alcohol", "They are optically active", "Refractive indices are usually in range"] },
-        { q: "These are resinous mixtures that contain cinnamic acid, benzoic acid or esters of these acids:", opts: ["Balsams", "Rosin", "Resins", "Resenes", "None of these"] },
-        { q: "The active constituent of Capsicum frutescens:", opts: ["Capsicin", "Capsaicin", "Capsin", "B & C", "A & B"] },
-        { q: "A resin which is used as a diaphoretic:", opts: ["Ginger", "Capsicum", "Hashish", "Pistachio"] },
-        { q: "The solid resin from turpentine:", opts: ["Benzoin", "Styrax", "tolu", "Rosin"] },
-        { q: "These are usually hard, transparent, or translucent and when heated, they soften and finally melt:", opts: ["Resins", "Balsams", "Gums", "Waxes"] },
-        { q: "Resins are classified as:", opts: ["Basic resin", "Acid resin", "Neutral resin", "Mixed resin"] },
-        { q: "The term RESIN usually apply to:", opts: ["Solid, amorphous product of complex chemical structure", "Hard, transparent or translucent exudates", "Soften and finally melts upon standing", "All of the choices"] },
-        { q: "Balsams contain a high proportion of aromatic, balsamic acids, chiefly:", opts: ["Benzoic acid", "Cinnamic acid", "Both A & B", "Neither A or B"] },
-        { q: "Which of the ff. is an antifungal ointment with benzoic and salicylic acid as ingredients:", opts: ["Penicillin ointment", "Terramycin ointment", "Whitfield's ointment", "None of them"] },
-        { q: "Resin obtained from the rhizome and roots of mayapple or mandrake and used as purgative:", opts: ["Rosin", "Peltatin", "Zingerone", "Capsaicin"] },
-        { q: "The Scientific name of Jalap is:", opts: ["Cannavis sativa", "Phodophyllum peltatum", "Pinus pallustris", "Exogonium purga"] },
-        { q: "Balsam obtained from the trunk of Liquidambar orientalis that is used as a pharmaceutical aid for compound benzon tincture:", opts: ["Peruvian balsam", "Tolu balsam", "Storax", "Styrax"] },
-        { q: "A resinous exudates from Pistacia lentiscus that is used in the form of dental varnish to seal cavities:", opts: ["Eriodictyon", "Jalap", "Mastic", "Kava"] },
-        { q: "Turpentine from Pinus pallustris is used as:", opts: ["Laxative", "Diuretic", "Counter irritant", "Anthelmintic"] },
-        { q: "The principal cinchona alkaloid employed therapeutically as anti-protozoal drug:", opts: ["Quinine", "Chloroquine", "Quinacrine", "Quinidine", "Eserine salicylate"] },
-        { q: "The alkaloid in the form of syrup is used in the treatment of drug overdose in certain poisonings:", opts: ["Hydrates", "Ipecac", "Quinine", "Ergotamine", "Morphine"] },
-        { q: "Solution of Potassium Bismuth Iodide is:", opts: ["Mayer's", "Wagner's", "Valser's", "Dragendorff's"] },
-        { q: "This alkaloid is employed in ophthalmology to treat glaucoma:", opts: ["Eserine", "Reserpine", "Emetine", "Morphine", "Strychnine"] },
-        { q: "The alkaloid formed by the acetylation of morphine is:", opts: ["Heroin", "Codeine", "Morphine", "Cocaine", "Papaverine"] },
-        { q: "The alkaloid present in Rauwolfia is:", opts: ["Emetine", "Reserpine", "Physostigmine", "Morphine", "Scopolamine"] },
-        { q: "Alkaloids obtained from opium and its extract, except:", opts: ["Codeine", "Morphine", "Noscapine", "Thebaine", "Cocaine"] },
-        { q: "The most widely used opium alkaloid is:", opts: ["Heroin", "Codeine", "Morphine", "Narcotine", "Papaverine"] },
-        { q: "The most important of the opium alkaloids is:", opts: ["Heroin", "Codeine", "Morphine", "Narcotine", "Papaperine"] },
-        { q: "This is used as an antidote for alkaloidal poisoning:", opts: ["Lactic acid", "Tannic acid", "Tartaric acid", "Picric acid", "Gallic acid"] },
-        { q: "In general, alkaloids may be identified by:", opts: ["Specific rotation", "Color reactions with specified reagents", "Solubility in various solvents", "All of the above"] },
-        { q: "Mercuric iodide, Potassium iodide and water are the composition of:", opts: ["Mayer's reagent", "Dragendorff's reagent", "Wagner's reagent", "All of these"] },
-        { q: "To convert an alkaloid salt into a free base, the following should be added:", opts: ["Sodium carbonate", "Tartaric acid solution", "Petroleum ether", "None the choices"] },
-        { q: "Cocaine has a long duration of local anesthetic action because it is a:", opts: ["Bronchoconstrictor", "Vasodilator", "Bronchodilator", "Vasoconstrictor"] },
-        { q: "The plant material is treated with ammonium hydroxide in order to:", opts: ["Convert alkaloidal salts into free base", "Convert free bases into alkaloidal salts", "Both A & B", "None of the above"] },
-        { q: "The most active alkaloids in betel nut:", opts: ["Arecaidine", "Arecoline", "Nicotine", "Spartene"] },
-        { q: "Which of the following is the usual type of alkaloid?", opts: ["Primary", "Secondary", "Tertiary", "Quaternary"] },
-        { q: "All these drugs contain caffeine, except:", opts: ["Coffee", "Cola", "Tea", "Coca"] },
-        { q: "Caffeine belongs to this class of alkaloids:", opts: ["Cinchona alkaloids", "Ergot alkaloids", "Xanthine alkaloids", "Vinca alkaloids"] },
-        { q: "The element responsible for the basic pharmacological properties of alkaloids:", opts: ["Sulfur", "Nitrogen", "Oxygen", "Phosphorus"] },
-        { q: "1, 3, 7-trimethyl xanthine is the chemical name of:", opts: ["Caffeine", "Theophylline", "Theobromine", "Thebaine"] },
-        { q: "Codeine which is used as an analgesic and depressant to the cough reflex is a derivative of:", opts: ["Benzoic acid", "Cocaine", "Salicylic acid", "Morphine"] },
-        { q: "Which of the following is an anti- hypertensive and psychotherapeutic alkaloid:", opts: ["Physostigmine", "Quinine", "Papaverine", "Reserpine"] },
-        { q: "An alkaloid which does not react with or form precipitate with alkaloidal reagent is:", opts: ["Hyoscyamine", "Quinine", "Atropine", "Caffeine"] },
-        { q: "The hallucinogen derived from ergot:", opts: ["THC", "ETO", "EDTA", "LSD"] },
-        { q: "A drug which disguises the bitter taste of quinine by paralyzing the taste buds is:", opts: ["Glycyrrhiza", "Yerba soldado", "Buchu", "Yerba santa"] },
-        { q: "The alkaloid obtained from ergot which is used to relieve or treat migraine is:", opts: ["Ergometrine", "Vinblastine", "Ergotamine", "Solanine"] },
-        { q: "The organism used in the parasitic method of producing Ergot alkaloids:", opts: ["Claviceps purpurea", "Claviceps paspali", "A & B", "None of these"] },
-        { q: "Plant sources of purine bases alkaloids:", opts: ["Kola", "Tea", "Cacao", "All of the choices"] },
-        { q: "Plant sources of tropane alkaloids, except:", opts: ["Belladonna", "Stramonium", "Hyoscyamus", "Senna"] },
-        { q: "The alkaloid reagent composed of Iodine, in potassium iodine solution is known as:", opts: ["Hager's reagent", "Mayer's reagent", "Dragendorff's reagent", "Wagner's reagent"] },
-        { q: "Most of the alkaloids are crystalline solid and which of the ff. is not a liquid alkaloids:", opts: ["Conine", "Nicotine", "Spartene", "None of the choices"] },
-        { q: "The alkaloid which continues to be the drug of choice against malaria:", opts: ["Cincholine", "Quinine", "Papaverine", "Argonovine"] },
-        { q: "This is the most widely used opium alkaloid which are narcotic analgesics and anti- tussives and are used as sedatives, especially in allaying coughs:", opts: ["Morphine", "Papaverine", "Codeine", "Heroine", "None of the choices"] },
-        { q: "The following alkaloid are present in Datura metel, except:", opts: ["Atropine", "Caffeine", "Hyoscyamine", "Scopolamine"] },
-        { q: "The alkaloid found in calabar bean:", opts: ["Physostigmine", "Cocaine", "Cochicines", "Emetine"] },
-        { q: "Most of the alkaloids are optically active but not those belong to this group:", opts: ["Indole", "Purine", "Pyridine", "Tropane"] },
-        { q: "An alkaloid which does not react with or precipitate with alkaloidal reagent is:", opts: ["Caffeine", "Quinine", "Hyoscyamine", "Emetine"] },
-        { q: "Gotu Kola obtained from the leaves and stems of Centella asiatica used as diuretic, blood purifier, treats leprosy, body strengthener and revitalize is locally known as:", opts: ["Takip-kuhol", "Sulasi", "Lagundi", "Mahogany"] },
-        { q: "The following are alkaloidal reagents, except:", opts: ["Million's reagent", "Mayer's reagent", "Dragendorff's reagent", "Wagner's reagent"] },
-        { q: "Pilocarpine, an imidazole alkaloid is employed for the treatment of:", opts: ["Bronchial asthma", "Hypertension", "Motion sickness", "Glaucoma"] },
-        { q: "A CNS stimulant obtained from Nux vomica:", opts: ["Venleurosine", "Ergotoxine", "Brucine", "Strychnine"] },
-        { q: "Alkaloid obtained from Sarothamnus scorparius which was formerly used for cardiac", opts: ["Sparteine", "Lupanine", "Cytisine", "Anagyrine"] },
-        { q: "Strychnine and brucine belong to:", opts: ["Ergot alkaloids", "Isoquinoline alkaloids", "Indole alkaloids", "Cinchona alkaloids"] },
-        { q: "Type of alkaloid that does not have heterocyclic ring with nitrogen but derived from amino acids:", opts: ["True alkaloids", "Proto alkaloids", "Pseudo alkaloids", "Any of the choices"] },
-        { q: "Isolated morphine in 1804:", opts: ["Ehrlich", "Coventeau", "Plank", "Setturner"] },
-        { q: "Which of the ff. alkaloids has heterocyclic ring with nitrogen and derived from amino acids:", opts: ["Nicotine", "Colchicine", "Caffeine", "Theophylline"] },
-        { q: "This plant contains Conine and also called poison hemlock:", opts: ["Pomegranate", "Tobacco", "Conium", "Belladona"] },
-        { q: "Talumpunay is scientifically known as:", opts: ["Datura metel L.", "Datura alba L.", "Datura nigra Blanco", "Datura sophora Mill."] },
-        { q: "The following statement about alkaloids are true, except:", opts: ["They contain nitrogen usually in heterocyclic ring", "Most of them are physiologically active even in small amounts", "Alkaloidal salts are soluble in organic solvents", "They are precipitated by Mayer's reagent, Wagner's reagent & Valser's reagent"] },
-        { q: "The group of alkaloids are derived from Papaver somniferum (Fam. Papaveraceae):", opts: ["Cinchona alkaloids", "Ergot alkaloids", "Opium alkaloids", "Vinca alkaloids"] },
-        { q: "The genus Cinchona (Fam. Rubiaceae) produce the group of alkaloids:", opts: ["Piperidine alkaloids", "Pyridine alkaloids", "Quinoline alkaloids", "Tropane alkaloids"] },
-        { q: "The most characteristic physiological property of alkaloids from family Solanaceae is their:", opts: ["Analgesic effect", "Mitotic effect", "Anti-inflammatory effect", "Mydriatic effect"] },
-        { q: "Constituent of Claviceps purpurea employed as a uterine muscle relaxant:", opts: ["Pilocarpine", "Ergotoxine", "Ergotamine tartarate", "Ergonovine maleate"] },
-        { q: "An alkaloid used to reduce rigidly and tremors for those suffering from Parkinson's disease:", opts: ["Atropine", "Hyoscine", "Hyoscyamine", "Scopolamine"] },
-        { q: "An alkaloidal plant that could be used in the eyes causing dilation of the pupil of the eye giving a striking appearance:", opts: ["Nicotiana leaf", "Belladonna leaf", "Coca leaf", "Arrow root"] },
-        { q: "Which of the following amino acids is the least used as precursor in the biosynthesis of alkaloid?", opts: ["Phenylalanine", "Adenine", "Ornithine", "Tyrosine"] },
-        { q: "is the amino acid precursor of indole alkaloids via anthranilic acid:", opts: ["Tryptophan", "Tyrosine", "Phenylalanine", "Histidine"] },
-        { q: "It is a uterine stimulating fraction and it is relatively free from action on other smooth muscle:", opts: ["Liotrix", "Oxytocin", "Sodium dextrothyroxine", "Vasopressin"] },
-        { q: "Class of natural products with potent and diverse biological activities involved in platelet aggregation, pain and inflammation:", opts: ["Enzyme", "Hormones", "Prostaglandins", "Tubocurarine"] },
-        { q: "The following statements pertain to glucagon, except:", opts: ["It is produced by the β-cells", "Exert counterbalancing action on carbohydrate metabolism in the body", "Elicits a hyperglycemic response in the body", "It is formed by a α-cells"] },
-        { q: "The following conditions characterize thyroid hyperactivity, except:", opts: ["Muscle weakness with tremor", "Increase in heart rate and blood pressure", "Loss of body weight and fat", "Increased tolerance to heat but intolerance to cold"] },
-        { q: "This hormone regulates the threshold for resorption of water by the epithelium of renal tubules and has an anti-diuretic principle:", opts: ["Vasopressin", "Oxytocin", "Adrenocorticotropin", "Chorionic gonadotropin"] },
-        { q: "This is a gonad-stimulating polypeptide hormone obtained from the urine of pregnant women:", opts: ["Vasopressin", "Oxytocin", "Adrenocorticotropin", "Chorionic gonadotropin"] },
-        { q: "Dopamine is: I. 4, 3-dihydroxyphenylethylamine II. Acts directly to stimulate beta-2 receptors III. Biosynthetic precursor of norepinephrine and epinephrine IV. Used to treat patients with acute hypertension", opts: ["II & III", "I only", "III only", "Both I, III, & IV"] },
-        { q: "This is purified preparation of gonadotropins obtained from the urine of postmenopausal women:", opts: ["Chorionogadotropin", "Urogonadotropin", "Somatropin", "Gonadorelin"] },
-        { q: "This hormone is used in the treatment of Paget's disease and postmenopausal osteoporosis:", opts: ["Calcitonin", "Insulin", "Calcium", "Cholecystokinin"] },
-        { q: "Intrinsic factor of pernicious anemia:", opts: ["Cyanocobalamin", "Hemoglobin", "Ferrous", "All of the above"] },
-        { q: "Which of the following vitamins is a precursor of coenzyme A?", opts: ["Cobamide", "Panthothenate", "Thiamine", "Riboflavin"] },
-        { q: "Yeast is rich source of:", opts: ["Riboflavin", "Folic acid", "Ascorbic acid", "Thiamine"] },
-        { q: "Free vitamin A does not occur in plants, but in its place are compounds that are converted", opts: ["Carotenes", "Xanthophylls", "Lycopene", "Cryptoxanthin"] },
-        { q: "Which vitamin is formed in the body by exposure to ultraviolet irradiation or sunlight?", opts: ["Vitamin E", "Vitamin D", "Vitamin A", "Vitamin C"] },
-        { q: "A plant pigment of therapeutic importance in preventing xerophthalmia is:", opts: ["Carotene", "Xanthophylls", "Fucoxanthine", "Chlorophyll"] },
-        { q: "Also known as vitamin H which acts as a carboxyl- carrying cofactor in several carboxylase enzyme system:", opts: ["Choline", "Biotin", "Yeast", "PABA"] },
-        { q: "Rutin and hesperidin combination is also known as:", opts: ["Vitamin F", "Vitamin P", "Vitamin H", "Vitamin K"] },
-        { q: "This is a naturally occurring pyridine derivative the prevents pellagra:", opts: ["Riboflavin", "Niacin", "Pyridoxine", "Mendione"] },
-        { q: "Ergosterol is:", opts: ["Principal sterol in soybeans", "Known as provitamin D2", "Widely distributed throughout the plant kingdom", "One of the chief constituents of lanolin"] },
-        { q: "A mixture of protein- digesting and milk clotting enzymes obtained from the juice of the pineapple plant", opts: ["Chemotrypsin", "Bromelain", "Lactase", "Sotilians"] },
-        { q: "A mucopolysaccharide obtained from saliva which is active against Gram (+) bacteria, by transforming the insoluble polysaccharides:", opts: ["Muramidase", "Lysozyme", "A & B", "None of the choices"] },
-        { q: "Which of the following terms best describes a cofactor that is firmly bound to an apoenzyme:", opts: ["Holoenzymes", "Nucleosides", "Monosaccharides", "Heteropolysaccharides"] },
-        { q: "These are organic catalyst produced by living organisms:", opts: ["Enzymes & protein", "Biologics", "Vitamins", "Peptide hormones"] },
-        { q: "This enzyme causes the hydrolysis of fats into glycerin and fatty acids:", opts: ["Pectase", "Lipase", "Urease", "Trypsin"] },
-        { q: "This enzyme bring about the oxidation reactions that cause the discoloration of bruised fruits:", opts: ["Peroxidases", "Zymase", "Pepsin", "Typsin"] }
-    ];
-
-    // ================================================================
-    //  PRECAL DATA (Questions 1-201) – from PCAL notes
-    // ================================================================
-    const precalKey = [
-        0,0,3,0,3,3,0,1,2,0,2,1,0,1,1,1,1,0,2,0, // 1-20
-        0,3,1,2,1,3,0,2,1,2,1,1,0,0,0,0,2,1,2,2, // 21-40
-        2,0,3,1,3,1,3,1,0,2, // 41-50
-        3,3,3,0,3,2,2,0,2,0, // 51-60
-        2,0,1,1,0,1,1,2,0,0, // 61-70
-        1,0,1,2,2,1,0,1,1,0, // 71-80
-        2,0,2,1,0,2,3,1,2,2, // 81-90
-        0,0,0,0,0,0,0,0,0,0, // 91-100
-        0,0,0,0,0,0,0,0,0,0, // 101-110
-        0,0,0,0,0,0,0,0,0,0, // 111-120
-        0,0,0,0,0,0,0,0,0,0, // 121-130
-        0,0,0,0,0,0,0,0,0,0, // 131-140
-        0,0,0,0,0,0,0,0,0,0, // 141-150
-        0,0,0,0,0,0,0,0,0,0, // 151-160
-        0,0,0,0,0,0,0,0,0,0, // 161-170
-        0,0,0,0,0,0,0,0,0,0, // 171-180
-        0,0,0,0,0,0,0,0,0,0, // 181-190
-        0,0,0,0,0,0,0,0,0,0, // 191-200
-        0 // 201
-    ];
-
-    const precalQs = [
-        // 1-20
+    const rawQuestions = [
         { q: "It is defined as the area of study that applies the basic principles of mathematics to the preparation and safe and effective use of pharmaceuticals:", opts: ["Pharmaceutical calculations", "Physical pharmacy", "Pharmaceutical analysis", "Pharmacokinetics"] },
         { q: "The term percent and its corresponding sign, %, mean:", opts: ["parts per hundred", "parts per thousand", "parts per million", "parts per billion"] },
         { q: "The relative magnitude of two quantities is called:", opts: ["Proportion", "Fraction", "Integer", "Ratio"] },
@@ -624,7 +238,6 @@
         { q: "Subdivisions of one billion (10^-9) of the basic unit mean:", opts: ["Nano", "Micro", "Pico", "Femto"] },
         { q: "Multiples of one trillion times (10^12) the basic unit mean:", opts: ["Mega", "Giga", "Tera", "Peta"] },
         { q: "It is considered as the historic base unit of mass (weight) in SI units which is originally defined as the mass of a liter of water:", opts: ["Kilogram", "Gram", "Milligram", "Microgram"] },
-        // 21-40
         { q: "A capsule contains: 0.075 g, 20 mg, 0.0005 g, 4 mg, and 500 mcg. What is the total weight (g)?", opts: ["0.1 g", "0.15 g", "0.2 g", "0.25 g"] },
         { q: "The fiber length of a sample of purified cotton is 6.35 mm. Express the length in inches (1 inch = 25.4 mm):", opts: ["0.25 in", "0.30 in", "0.35 in", "0.40 in"] },
         { q: "Convert 6.2 grains (gr) to milligrams (1 gr = 64.8 mg):", opts: ["401.76 mg", "402.76 mg", "403.76 mg", "404.76 mg"] },
@@ -645,7 +258,6 @@
         { q: "Direction to the patient such as 'n.p.o (non per os)' means:", opts: ["nausea and vomiting", "nothing by mouth", "by mouth", "as needed"] },
         { q: "The following pairs about Signa commonly found in prescriptions are correct, except:", opts: ["s.i.d. : once a day", "6. o.s. : immediately", "ut dict. : as directed", "p.r.n. : as needed"] },
         { q: "The following pairs about drug abbreviations are correct, except:", opts: ["APAP : acetaminophen", "AZT : zidovudine", "HCTZ : hydrochlorothiazide", "MTX : methyldopa"] },
-        // 41-50
         { q: "The following pairs about clinical abbreviations are correct, except:", opts: ["BP : blood pressure", "BS : blood sugar saline", "CHD : coronary heart disease", "CHF : coronary heart failure"] },
         { q: "The following pairs about route of administration abbreviations are correct, except:", opts: ["ID : intradermal", "NGT : nasogastric tube", "IT : interstitial", "PV : vaginally"] },
         { q: "Interpret: 'Ft. cap. #1. DTD no.xxxvi N.R.'", opts: ["Dispense thirty six such doses. Do not repeat.", "Mix and make capsules. Dispense 48 such doses.", "Make one capsule. Dispense 36 such doses. Do not repeat.", "Mix and Make one capsule. Dispense 36 such doses. Do not repeat."] },
@@ -656,7 +268,6 @@
         { q: "It is used as the standard for the determination of specific gravities of liquids and solids:", opts: ["80% Ethyl alcohol", "Water", "Hexane", "Octanol"] },
         { q: "It is considered most useful standard for the determination of specific gravities of gases:", opts: ["Hydrogen", "Helium", "Oxygen", "Nitrogen"] },
         { q: "What is the representative specific gravity of water at 25°C?", opts: ["1.00", "0.96", "0.92", "0.91"] },
-        // 51-60
         { q: "In the USP, the standard temperature for specific gravities is 25°C, except for that of alcohol, which is __ °C:", opts: ["15.65", "16.65", "16.56", "15.56"] },
         { q: "It is a special glass bottle used to determine specific gravity of different substances:", opts: ["Burette", "Densitometer", "Pycnometer", "Plummet method"] },
         { q: "It is usually defined as an abstract number representing the ratio, expressed decimally, of the volume of a substance to the volume of an equal weight of another substance taken as a standard:", opts: ["Density", "Specific gravity", "Specific volume", "Specific mass"] },
@@ -667,7 +278,6 @@
         { q: "If 250 mL of alcohol weighs 203 g, what is its density?", opts: ["0.712 g/mL", "0.812 g/mL", "0.912 g/mL", "1.012 g/mL"] },
         { q: "A piece of copper metal weighs 53.6 g, and has a volume of 6 mL. Calculate its density:", opts: ["7.93 g/mL", "8.93 g/mL", "9.93 g/mL", "10.93 g/mL"] },
         { q: "If 150 mL of a sorbitol solution weigh 170 g, what is its specific gravity?", opts: ["1.03", "1.13", "1.23", "1.33"] },
-        // 61-70
         { q: "It expresses the number of grams of a constituent in 100 mL of solution or liquid preparation:", opts: ["Percent weight-in-volume (w/v)", "Percent volume-in-volume (v/v)", "Percent weight-in-weight (w/w)", "Percent volume-in-weight (v/w)"] },
         { q: "It expresses the number of milliliters of a constituent in 100 mL of solution or liquid preparation:", opts: ["Percent weight-in-volume (w/v)", "Percent volume-in-volume (v/v)", "Percent weight-in-weight (w/w)", "Percent volume-in-weight (v/w)"] },
         { q: "It expresses the number of grams of a constituent in 100 g of solution or preparation:", opts: ["Percent weight-in-volume (w/v)", "Percent volume-in-volume (v/v)", "Percent weight-in-weight (w/w)", "Percent volume-in-weight (v/w)"] },
@@ -678,7 +288,6 @@
         { q: "What is the percentage strength (w/v) of a solution of urea, if 80 mL contains 12 g?", opts: ["10%", "15%", "20%", "25%"] },
         { q: "If a veterinary liniment contains 30% v/v of DMSO, how many mL of the liniment can be prepared from 1 lb of DMSO (sp gr 1.10)? (1 lb = 454 g)", opts: ["900 mL", "1000 mL", "1100 mL", "1200 mL"] },
         { q: "How many grams of a drug substance are required to make 120 mL of a 20% (w/w) solution having a specific gravity of 1.15?", opts: ["25.6 g", "26.6 g", "27.6 g", "28.6 g"] },
-        // 71-80
         { q: "If 5 g of boric acid is added to 100 mL of water, what is the percentage strength (w/w) of the solution? (Assume final weight ~105 g)", opts: ["4.76%", "5.00%", "5.24%", "4.50%"] },
         { q: "Express 0.02% as a ratio strength:", opts: ["1:500", "1:5000", "1:50000", "1:500000"] },
         { q: "Express 1:4000 as a percentage strength:", opts: ["0.025%", "0.25%", "2.5%", "25%"] },
@@ -689,7 +298,6 @@
         { q: "It indicates the quantitative range or amounts of the drug that may be prescribed within the guidelines of usual medical practice:", opts: ["Pediatric dose", "Adult dose", "Geriatric dose", "Dosage range"] },
         { q: "It is the amount that produces the desired intensity of effect in 50% of the individuals tested:", opts: ["Median effective dose", "Median toxic dose", "ED50", "A and C"] },
         { q: "It is the amount that produces toxic effects in 50% of the individuals tested:", opts: ["Median effective dose", "Median toxic dose", "TD50", "B and C"] },
-        // 81-90
         { q: "It is the minimum concentration determined that can be expected to produce the drug's desired effects in a patient:", opts: ["Minimum safe concentration", "Minimum effective concentration", "Minimum toxic concentration", "Therapeutic index"] },
         { q: "It is the base level of blood serum concentration that produces dose-related toxic effects:", opts: ["Minimum safe concentration", "Minimum effective concentration", "Minimum toxic concentration", "Therapeutic index"] },
         { q: "A larger-than-usual initial dose required to achieve the desired blood drug level is called:", opts: ["Priming dose", "Loading dose", "Maintenance dose", "A and B"] },
@@ -700,7 +308,6 @@
         { q: "The following approximate equivalent of household measures are correct, except:", opts: ["A teaspoon measures 5 mL", "A desert spoon measure 10 mL", "A table spoon measures 15 mL", "A glassful or cupful measures 250 mL"] },
         { q: "The following approximate equivalent of household measures are correct, except:", opts: ["An ounce measures 30 mL", "A teacupful measures 180 mL", "An official dropper measures 20 gtt/mL", "A pint measures 250 mL"] },
         { q: "If the dose of a drug is 200 mg, how many doses are contained in 10 g?", opts: ["40 doses", "50 doses", "60 doses", "70 doses"] },
-        // 91-100
         { q: "If 1 tablespoon is prescribed as the dose, approximately how many doses will be contained in 1 pint of the medicine? (1 pint = 480 mL, 1 tbsp = 15 mL)", opts: ["28 doses", "30 doses", "32 doses", "34 doses"] },
         { q: "How many teaspoonfuls would be prescribed in each dose of an elixir if 180 mL contained 18 doses? (1 tsp = 5 mL)", opts: ["1 tsp", "2 tsp", "3 tsp", "4 tsp"] },
         { q: "How many milliliters of a liquid medicine would provide a patient with 2 tablespoonfuls twice a day for 8 days? (1 tbsp = 15 mL)", opts: ["420 mL", "460 mL", "480 mL", "500 mL"] },
@@ -711,7 +318,6 @@
         { q: "It is the field that encompasses the management of illness in the elderly:", opts: ["Pediatrics", "Geriatrics", "Adulthood", "Puberty"] },
         { q: "It is the use of pharmacologically active substances in the treatment of disease and illness:", opts: ["Pharmacotherapy", "Pharmacology", "Pharmacokinetics", "Pharmacodynamics"] },
         { q: "It involves the study of the rate and extent of drug absorption, distribution, metabolism, and elimination:", opts: ["Pharmacotherapy", "Pharmacology", "Pharmacodynamics", "Pharmacokinetics"] },
-        // 101-110
         { q: "It is the method of calculating drug doses that is widely used for two types of patient groups: cancer patients receiving chemotherapy and pediatric patients:", opts: ["Based on age", "Based on weight", "Body surface area", "Body mass index"] },
         { q: "The average adult is considered to have a Body surface area (BSA) of:", opts: ["1.73 m^2", "1.72 m^2", "1.73 m^3", "1.72 m^3"] },
         { q: "The usual initial dose of chlorambucil is 150 mg/kg of body weight. How many mg should be administered to a person weighing 154 lb? (1 kg = 2.2 lb)", opts: ["9500 mg", "10000 mg", "10500 mg", "11000 mg"] },
@@ -722,7 +328,6 @@
         { q: "The potency of antibiotics may also be designated in terms of:", opts: ["Microgram", "Units of activity", "TCD50", "Lf Unit"] },
         { q: "The potency of many pharmaceutical products derived from biological sources is based on:", opts: ["Microgram", "Units of activity", "TCD50", "Lf Unit"] },
         { q: "The strength of a viral vaccine is expressed most commonly in terms of:", opts: ["Microgram", "Units of activity", "TCD50", "Lf Unit"] },
-        // 111-120
         { q: "The strength of a toxin is generally expressed in terms of:", opts: ["Microgram", "Units of activity", "TCD50", "Lf Unit"] },
         { q: "The potency of insulin preparation is generally expressed in terms of:", opts: ["Microgram", "Units of activity", "TCD50", "Lf Unit"] },
         { q: "How many mL of U-100 insulin should be used to obtain 40 units of insulin?", opts: ["0.2 mL", "0.4 mL", "0.6 mL", "0.8 mL"] },
@@ -733,7 +338,6 @@
         { q: "When a solvent passes through a semipermeable membrane from a dilute solution into a more concentrated one, the concentrations become equalized and the phenomenon is known as:", opts: ["Diffusion", "Osmosis", "Active transport", "Filtration"] },
         { q: "Colligative properties of solutions depend on the number of particles in solution. It may include the following, except:", opts: ["Osmotic pressure", "Vapor pressure", "Boiling point elevation", "Freezing point depression"] },
         { q: "The following statements about osmotic pressure are correct, except:", opts: ["Two solutions that have the same osmotic pressure are termed isosmotic.", "A solution having the same osmotic pressure as a specific body fluid is termed isotonic.", "Solutions of lower osmotic pressure than that of a body fluid are termed hypotonic.", "Solutions having a higher osmotic pressure are termed hypertonic."] },
-        // 121-130
         { q: "It is generally accepted that __ degree Celsius is the freezing point of both blood serum and lacrimal fluid:", opts: ["-0.52", "-0.53", "-0.54", "-0.55"] },
         { q: "It is a system, usually an aqueous solution, that possesses the property of resisting changes in pH with the addition of small amounts of a strong acid or base:", opts: ["Buffers", "Buffer action", "Buffer capacity", "Buffer solution"] },
         { q: "Buffer equation was derived from:", opts: ["Henderson-Hasselbalch equation", "Noyes-Whitney equation", "Michaelis-Menten equation", "Arrhenius equation"] },
@@ -744,7 +348,6 @@
         { q: "It is defined as the milliosmoles of solute per kilogram of solvent:", opts: ["Normality", "Molarity", "Osmolarity", "Osmolality"] },
         { q: "What is the concentration, in mg/mL, of a solution containing 2 mEq of KCl per mL? (MW KCl = 74.5)", opts: ["149 mg/mL", "1490 mg/mL", "14.9 mg/mL", "1.49 mg/mL"] },
         { q: "How many mEq of KCl are represented in a 15-mL dose of a 10% (w/v) KCl elixir? (MW KCl = 74.5)", opts: ["10.1 mEq", "20.1 mEq", "30.1 mEq", "40.1 mEq"] },
-        // 131-140
         { q: "A solution contains 5% of anhydrous dextrose in water for injection. How many mOsm/L are represented? (MW dextrose = 180)", opts: ["277.5 mOsm/L", "377.5 mOsm/L", "477.5 mOsm/L", "577.5 mOsm/L"] },
         { q: "What is the concentration, in g/mL, of a solution containing 4 mEq of calcium chloride (CaCl2·2H2O) per mL? (MW = 147)", opts: ["0.194 g/mL", "0.294 g/mL", "0.394 g/mL", "0.494 g/mL"] },
         { q: "What is the percent (w/v) concentration of a solution containing 100 mEq of ammonium chloride per liter? (MW NH4Cl = 53.5)", opts: ["4.35%", "5.35%", "6.35%", "7.35%"] },
@@ -755,7 +358,6 @@
         { q: "A physician orders enalaprilat 2 mg IVP. A pharmacist delivers 1-mL injections, each containing 1.25 mg. How many mL should be administered?", opts: ["1.2 mL", "1.6 mL", "2.0 mL", "2.4 mL"] },
         { q: "A physician orders midazolam 2 mg IV Stat. A vial contains 5 mg/mL. How many mL should be administered?", opts: ["0.2 mL", "0.4 mL", "0.6 mL", "0.8 mL"] },
         { q: "Calculate the daily infusion volume of D10W to be administered to a neonate weighing 3 lb 8 oz on the basis of 60 mL/kg/day. (1 kg = 2.2 lb)", opts: ["75 mL", "85 mL", "95 mL", "105 mL"] },
-        // 141-150
         { q: "Gentamicin sulfate, 2.5 mg/kg, is prescribed for a 1.5-kg neonate. Calculate (a) the dose, and (b) when placed in a 50-mL IV bag, the flow rate in mL/min if infused over 30 min:", opts: ["3.25 mg, 1.67 mL/min", "3.75 mg, 1.67 mL/min", "4.25 mg, 1.67 mL/min", "3.75 mg, 1.25 mL/min"] },
         { q: "A medication order for a patient weighing 154 lb calls for 0.25 mg/kg of amphotericin B to be added to 500 mL. If obtained from a constituted injection that contains 50 mg/10 mL, how many mL should be added? (154 lb = 70 kg)", opts: ["2.5 mL", "3.5 mL", "4.5 mL", "5.5 mL"] },
         { q: "It is a method of providing nutritional support via tubes inserted into the stomach or small intestine:", opts: ["Injections", "Total parenteral nutrition", "IV admixture", "Enteral nutrition"] },
@@ -766,7 +368,6 @@
         { q: "The strength of an official undiluted (concentrated) acid is expressed as:", opts: ["Percent weight-in-volume (w/v)", "Percent volume-in-volume (v/v)", "Percent weight-in-weight (w/w)", "Percent volume-in-weight (v/w)"] },
         { q: "The strength of an official diluted acid is expressed as:", opts: ["Percent weight-in-volume (w/v)", "Percent volume-in-volume (v/v)", "Percent weight-in-weight (w/w)", "Percent volume-in-weight (v/w)"] },
         { q: "These are dilutions of potent medicinal substances. They were at one time official and were prepared by diluting one part by weight of the drug with nine parts of finely powdered lactose:", opts: ["Stock solution", "True solution", "Alligation", "Trituration"] },
-        // 151-160
         { q: "It is an arithmetical method of solving problems that involves the mixing of solutions or mixtures of solids possessing different percentage strengths:", opts: ["Stock solution", "True solution", "Alligation", "Trituration"] },
         { q: "This method may be used to determine the strength of a common ingredient in a mixture of two or more preparations:", opts: ["Alligation medial", "Alligation alternate", "Reducing enlarging formula", "Ratio and proportion"] },
         { q: "This method may be used to determine the proportion or quantities of two or more components to combine in order to prepare a mixture of a desired strength:", opts: ["Alligation medial", "Alligation alternate", "Reducing enlarging formula", "Ratio and proportion"] },
@@ -777,7 +378,6 @@
         { q: "How many mL of a 1:400 w/v stock solution should be used to make 4 liters of a 1:2000 w/v solution?", opts: ["600 mL", "700 mL", "800 mL", "900 mL"] },
         { q: "How much water should be mixed with 5000 mL of 85% v/v alcohol to make 50% v/v alcohol?", opts: ["2500 mL", "3000 mL", "3500 mL", "4000 mL"] },
         { q: "How many grams of a 1:10 trituration are required to obtain 25 mg of drug?", opts: ["0.15 g", "0.25 g", "0.35 g", "0.45 g"] },
-        // 161-170
         { q: "What is the percentage strength (v/v) of alcohol in a mixture of 3000 mL of 40%, 1000 mL of 60%, and 1000 mL of 70%? Assume no contraction.", opts: ["40%", "50%", "60%", "70%"] },
         { q: "What is the percentage of zinc oxide in an ointment prepared by mixing 200 g of 10%, 50 g of 20%, and 100 g of 5%?", opts: ["8%", "10%", "12%", "14%"] },
         { q: "What is the percentage strength of alcohol in a mixture of 500 mL of 40%, 400 mL of 21%, and a sufficient quantity of a nonalcoholic third solution to make a total of 1000 mL?", opts: ["28.4%", "32.8%", "36.4%", "40.8%"] },
@@ -788,7 +388,6 @@
         { q: "The list price of an antihistamine elixir is $6.50 per pint, less 40%. What is the net cost per pint?", opts: ["$2.90", "$3.90", "$4.90", "$5.90"] },
         { q: "The cost of 100 antacid tablets is $2.10. What should be the selling price per 100 tablets to yield a 40% gross profit on the selling price?", opts: ["$2.50", "$3.50", "$4.50", "$5.50"] },
         { q: "What should the markup percentage be on the cost of an item to yield a 40% gross profit on the selling price?", opts: ["55.67%", "66.67%", "77.67%", "88.67%"] },
-        // 171-180
         { q: "If the cost of the quantity of a drug product to be dispensed is $4.00 and the pharmacist applies an 80% markup on cost, what would be the prescription price?", opts: ["$5.20", "$6.20", "$7.20", "$8.20"] },
         { q: "The USP provides the definition for the storage of pharmaceuticals in a refrigerator as:", opts: ["between -25°C and -10°C", "not exceeding 8°C", "between 2°C and 8°C", "between 8°C and 15°C"] },
         { q: "Convert 26°C to °F:", opts: ["68.8°F", "78.8°F", "88.8°F", "98.8°F"] },
@@ -799,7 +398,6 @@
         { q: "It is an aqueous solution containing 50% v/v of absolute alcohol:", opts: ["Proof spirit", "Proof strength", "Proof gallon", "Phenol coefficient"] },
         { q: "It is twice the percentage strength of alcohol and thus 50% v/v alcohol is 100 proof:", opts: ["Proof spirit", "Proof strength", "Proof gallon", "Phenol coefficient"] },
         { q: "How many proof gallons are contained in 5 gallons of 75% v/v alcohol?", opts: ["5.5 proof gallons", "6.5 proof gallons", "7.5 proof gallons", "8.5 proof gallons"] },
-        // 181-190
         { q: "How many gallons of 20% v/v alcohol would be the equivalent of 20 proof gallons?", opts: ["30 gallons", "40 gallons", "50 gallons", "60 gallons"] },
         { q: "What is the percentage strength (v/v) of a solution prepared by diluting 50 mL of a 1:10 solution to 500 mL?", opts: ["1%", "2%", "3%", "4%"] },
         { q: "How many grams of a 1:5 trituration are required to obtain 50 mg of drug?", opts: ["0.15 g", "0.20 g", "0.25 g", "0.30 g"] },
@@ -810,7 +408,6 @@
         { q: "What is the percentage strength of a 1:2500 solution?", opts: ["0.02%", "0.04%", "0.06%", "0.08%"] },
         { q: "If 2 g of drug is dissolved in enough water to make 100 mL, what is the percentage strength (w/v)?", opts: ["1%", "2%", "3%", "4%"] },
         { q: "If 500 mL of a 5% solution is evaporated to 250 mL, what is the new percentage strength?", opts: ["8%", "10%", "12%", "14%"] },
-        // 191-201
         { q: "How many mL of a 1:100 solution are needed to provide 50 mg of drug?", opts: ["3 mL", "5 mL", "7 mL", "9 mL"] },
         { q: "What is the ratio strength of a 0.2% solution?", opts: ["1:200", "1:500", "1:1000", "1:2000"] },
         { q: "How many grams of a 1:8 trituration are required to obtain 100 mg of drug?", opts: ["0.4 g", "0.6 g", "0.8 g", "1.0 g"] },
@@ -827,13 +424,11 @@
     // ================================================================
     //  QUIZ ENGINE
     // ================================================================
-    let currentSubject = 'pcog';
     let currentIndex = 0;
     let correctCount = 0;
     let answered = false;
     let questions = [];
 
-    const subjectTitle = document.getElementById('subjectTitle');
     const questionText = document.getElementById('questionText');
     const optionsContainer = document.getElementById('optionsContainer');
     const feedback = document.getElementById('feedback');
@@ -844,8 +439,9 @@
     const scoreDisplay = document.getElementById('scoreDisplay');
     const scoreMessage = document.getElementById('scoreMessage');
 
-    const letters = ['A', 'B', 'C', 'D', 'E'];
+    const letters = ['A', 'B', 'C', 'D'];
 
+    // Shuffle array (Fisher-Yates)
     function shuffleArray(arr) {
         let shuffled = [...arr];
         for (let i = shuffled.length - 1; i > 0; i--) {
@@ -855,39 +451,30 @@
         return shuffled;
     }
 
-    function loadSubject(subject) {
-        currentSubject = subject;
-        let baseQs, baseKey, startNum, title;
-        if (subject === 'pcog') {
-            baseQs = pcogQs;
-            baseKey = pcogKey;
-            startNum = 1;
-            title = 'pcog';
-        } else {
-            baseQs = precalQs;
-            baseKey = precalKey;
-            startNum = 1;
-            title = 'precal';
-        }
+    // Shuffle options for a single question and return new options + correct index
+    function shuffleOptions(originalOpts, correctIndex) {
+        const indices = originalOpts.map((_, idx) => idx);
+        const shuffledIndices = shuffleArray(indices);
+        const newOpts = shuffledIndices.map(idx => originalOpts[idx]);
+        const newCorrect = shuffledIndices.indexOf(correctIndex);
+        return { opts: newOpts, ans: newCorrect };
+    }
 
-        const full = baseQs.map((q, idx) => ({
-            q: q.q,
-            opts: q.opts,
-            ans: baseKey[idx] !== undefined ? baseKey[idx] : 0,
-            originalNumber: startNum + idx
-        }));
-
-        questions = shuffleArray(full);
-        currentIndex = 0;
-        correctCount = 0;
-        answered = false;
-        finalScoreDiv.classList.add('hidden');
-        questionWrapper.classList.remove('hidden');
-        subjectTitle.textContent = title;
-        renderQuestion(0);
-
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        document.querySelector(`.tab-btn[data-subject="${subject}"]`).classList.add('active');
+    // Build question set with shuffled options
+    function buildQuestions() {
+        const result = [];
+        rawQuestions.forEach((q, idx) => {
+            // Assume the first option (index 0) is the correct answer for precal
+            // We shuffle the options so the correct answer won't always be "A"
+            const { opts, ans } = shuffleOptions(q.opts, 0);
+            result.push({
+                q: q.q,
+                opts: opts,
+                ans: ans,
+                originalNumber: idx + 1
+            });
+        });
+        return shuffleArray(result); // Shuffle question order too
     }
 
     function renderQuestion(index) {
@@ -968,25 +555,7 @@
     }
 
     function restartQuiz() {
-        let baseQs, baseKey, startNum;
-        if (currentSubject === 'pcog') {
-            baseQs = pcogQs;
-            baseKey = pcogKey;
-            startNum = 1;
-        } else {
-            baseQs = precalQs;
-            baseKey = precalKey;
-            startNum = 1;
-        }
-
-        const full = baseQs.map((q, idx) => ({
-            q: q.q,
-            opts: q.opts,
-            ans: baseKey[idx] !== undefined ? baseKey[idx] : 0,
-            originalNumber: startNum + idx
-        }));
-
-        questions = shuffleArray(full);
+        questions = buildQuestions();
         currentIndex = 0;
         correctCount = 0;
         answered = false;
@@ -995,18 +564,11 @@
         renderQuestion(0);
     }
 
-    // Tab switching
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const subject = this.dataset.subject;
-            loadSubject(subject);
-        });
-    });
-
     document.getElementById('resetBtn').addEventListener('click', restartQuiz);
 
-    // Start with pcog
-    loadSubject('pcog');
+    // Start
+    questions = buildQuestions();
+    renderQuestion(0);
 </script>
 </body>
 </html>
